@@ -339,6 +339,13 @@ individual PNGs for composing scenes. Use `library` (CLI: `--library`) to select
   Blender from code (`scripts/characters3d/headwear.py`). Each one is fitted to the chosen head: a
   superellipsoid hugs its shape, so round and boxy heads both get a snug hat. It is held by the head bone.
   They are generated, so they need no credit.
+- **Crafted look (default, `look: "crafted"`).** Pack characters are textured with flat palette swatches, so plain
+  PBR makes them look like vinyl toys. The composer gives every palette cell a real surface (skin and hair
+  matte, cloth 0.92 roughness, steel metallic), re-unwraps each mesh and bakes ambient occlusion and crease
+  definition into its own texture, so creases under hair, collars and belts read as painted volume. The bake
+  adds about a minute per character. `look: "flat"` keeps the pack's original shading.
+- **Outlines.** Sprite sheets get a dark-brown inverted-hull outline of `outline` sheet pixels (default 1.5;
+  0 when your game draws its own outline, as a 2D shader would).
 - **Sprite sheets.** The camera stays still and the character turns, so light and framing match in every
   frame. By default each character is fitted to its frame. For a game, pass the same `pixelsPerUnit` to
   every character so they share one scale; the result reports `cropped` if a pose leaves the frame.
@@ -417,7 +424,7 @@ color (eyes, lenses…) is kept as is. Layers without an explicit palette use th
 | `list_sprite_parts` | `library?` | libraries, layers + part IDs (with licenses), color channels, palette families, animations with frame rects |
 | `compose_character_sprite` | `library?`, `name`, `parts` {layer: partId \| null}, `palettes` {layer[.channel]: variant}, `outputDir`, `normalMap?` | writes `<name>.png`, `<name>_frames.tres`, optional `<name>_normal.png` and `<name>_CREDITS.md`; returns paths, grid, layer stack, licenses, sha256 |
 | `list_character_parts_3d` | `library?` (defaults to `kaykit`) | 3D libraries, slots with their parts (palette cells, detected hair/skin cells), procedural headwear styles, animation sets with clip names |
-| `compose_character_3d` | `library?`, `name`, `outputDir`, `parts?` {slot: partId \| null}, `colors?` {slot: `#rrggbb` \| {color, cells}}, `hairColor?`, `skinColor?`, `animations?` (set ids or `["all"]`), `glb?` (true), `preview?` {animation, frames, size}, `sheet?` {animations, directions 4\|8, frames, size, pixelsPerUnit?, elevation?, style?, normals?, samples?} | `<name>.glb`, optional `<name>_preview.png`, sheet + normal sheet + `<name>_frames.tres` (with `anchor`, `offset`, `pixelsPerUnit`, `cropped`), `<name>_CREDITS.md`; returns paths, parts, clips, licenses, sha256. See [3D character libraries](#3d-character-libraries) |
+| `compose_character_3d` | `library?`, `name`, `outputDir`, `parts?` {slot: partId \| null}, `colors?` {slot: `#rrggbb` \| {color, cells}}, `hairColor?`, `skinColor?`, `animations?` (set ids or `["all"]`), `glb?` (true), `look?` (`crafted` \| `flat`), `preview?` {animation, frames, size}, `sheet?` {animations, directions 4\|8, frames, size, pixelsPerUnit?, elevation?, outline?, normals?, samples?} | `<name>.glb`, optional `<name>_preview.png`, sheet + normal sheet + `<name>_frames.tres` (with `anchor`, `offset`, `pixelsPerUnit`, `cropped`), `<name>_CREDITS.md`; returns paths, parts, clips, licenses, sha256. See [3D character libraries](#3d-character-libraries) |
 | `normalize_pixel_art` | `library?`, `inputPath`, `targetWidth`, `targetHeight`, `paletteId` (variant, `family.variant`, family or set), `outputPath`, `alphaThreshold?` | nearest-neighbor downscale + snap to palette + binary alpha |
 | `generate_normal_map` | `inputPath`, `outputPath`, `frameWidth?`, `frameHeight?`, `strength?`, `bevel?` | normal map for 2D lighting from any sprite/sheet |
 | `list_scene_props` | `library?` (defaults to `village`) | prop IDs, dimensions, category palettes and licenses |

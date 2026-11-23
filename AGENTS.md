@@ -157,5 +157,10 @@ asset, not in the test.
 - **Procedural headwear stays fitted, never hard-coded:** styles in `scripts/characters3d/headwear.py` size
   themselves from the measured `Skull` (`margin()`, `ring()`, `wrap_band()`). Never place them with raw
   coordinates. Check a new style on round KayKit heads and boxy Kenney heads; no hair may poke through.
+- **No plastic characters:** keep `look: "crafted"` as the default. Never light raw palette textures with
+  the packs' roughness 0.5 + default specular (vinyl sheen), and never bring back low-frequency procedural
+  noise as "paint" (it reads as blur). Surface definition comes from the baked occlusion/crease texture
+  (`scripts/characters3d/craft.py`); material response from the per-cell classes in `MATERIALS`
+  (`src/character3d.ts`). Outline shells stay camera-ray-only so they never shadow the character.
 - **Sheets turn the character, not the camera:** keep one fixed orthographic camera and light rig per sheet.
   Normals are camera-space with Cycles' +Z flipped and rendered with the `Raw` view transform.

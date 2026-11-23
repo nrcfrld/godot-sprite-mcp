@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { composeCharacter3d, listCharacterParts, openRigLibrary, resolveCharacter, tintCells } from "../src/character3d.ts";
+import { classifyCell, composeCharacter3d, listCharacterParts, materialMap, MATERIALS, openRigLibrary, resolveCharacter, tintCells } from "../src/character3d.ts";
 import { createImage, readPng } from "../src/image.ts";
 import { luma } from "../src/palette.ts";
 import { blenderExecutable } from "../scripts/buildings/builder.ts";
@@ -91,6 +91,23 @@ describe("request validation", () => {
     await expect(composeCharacter3d(lib, { ...base, sheet: { animations: ["Spellcast_Shoot"] } }, opts)).rejects.toThrow(/not in the selected sets.*Spellcast_Shoot/);
     await expect(composeCharacter3d(lib, { ...base, sheet: { animations: ["Walking_A", "Running_A", "Walking_B"], size: 512 } }, opts)).rejects.toThrow(/would be 4096x12288 px/);
     await expect(composeCharacter3d(lib, { ...base, glb: false }, opts)).rejects.toThrow(/Nothing to output/);
+  });
+});
+
+describe("crafted materials", () => {
+  test("cells are classed as skin, hair, metal or cloth and mapped to roughness/metallic", () => {
+    const roles = { hair: [1], skin: [0] };
+    expect(classifyCell(0, "#f5bc98", roles)).toBe("skin");
+    expect(classifyCell(1, "#995841", roles)).toBe("hair");
+    expect(classifyCell(3, "#828c91", roles)).toBe("metal"); // KayKit steel grey
+    expect(classifyCell(8, "#086254", roles)).toBe("cloth");
+    expect(classifyCell(2, "#13191b", roles)).toBe("cloth"); // near-black eyes/boots stay matte
+    expect(classifyCell(9, "#d5dcdf", roles)).toBe("cloth"); // light grey linen is not metal
+    const map = materialMap(4, 2, [2, 1], [{ cell: 0, colour: "#f5bc98" }, { cell: 1, colour: "#828c91" }], { skin: [0] });
+    const px = (x: number) => [...map.data.subarray(x * 4, x * 4 + 3)];
+    expect(px(0)).toEqual([255, Math.round(MATERIALS.skin.roughness * 255), 0]);
+    expect(px(3)).toEqual([255, Math.round(MATERIALS.metal.roughness * 255), Math.round(MATERIALS.metal.metallic * 255)]);
+    expect(MATERIALS.cloth.roughness).toBeGreaterThanOrEqual(0.88); // art bible: matte cloth 0.88-0.94
   });
 });
 

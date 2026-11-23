@@ -135,6 +135,9 @@ export const Character3dShape = z.object({
     size: z.number().int().min(64).max(1024).default(256),
   }).optional().describe("Also write <name>_preview.png, an animated PNG of one clip from a three-quarter view"),
   glb: z.boolean().default(true).describe("Write the rigged, animated <name>.glb (default true). Set false for a sprite sheet only."),
+  look: z.enum(["crafted", "flat"]).default("crafted")
+    .describe("crafted (default): matte/metal materials per palette cell and baked occlusion + crease definition in a real texture " +
+      "(no plastic sheen); flat: the pack's original palette shading"),
   sheet: z.object({
     animations: z.array(z.string()).min(1).describe("Clip names from the selected animation sets; one sheet row per clip and direction"),
     directions: z.number().int().min(4).max(8).multipleOf(4).default(8).describe("4 (s, w, n, e) or 8 (s, sw, w, nw, n, ne, e, se)"),
@@ -144,7 +147,8 @@ export const Character3dShape = z.object({
       .describe("Fixed scale in pixels per metre so all characters of a game match (feet at 85% of the frame; overflow is cropped and reported). " +
         "Omitted: fit this character into the frame and report the scale used."),
     elevation: z.number().min(0).max(80).default(30).describe("Camera angle above the horizon in degrees"),
-    style: z.enum(["painted", "clean"]).default("painted").describe("painted: brush-stroke variation and relief; clean: the pack's flat shading"),
+    outline: z.number().min(0).max(8).default(1.5)
+      .describe("Dark-brown outline width in sheet pixels (0 = none). Match your game: world-px line weight x the sheet's render scale"),
     normals: z.boolean().default(true).describe("Also write <name>_sheet_normal.png and wire it in as a CanvasTexture for 2D lights"),
     samples: z.number().int().min(1).max(256).default(16).describe("Cycles samples per frame (denoised)"),
   }).optional().describe("Pre-render the character into a 2D sprite sheet + normal sheet + Godot SpriteFrames .tres (3D characters in a 2D world)"),
@@ -308,6 +312,46 @@ export interface Character3dOptions {
   signal?: AbortSignal;
 }
 
+/** Surface class of a palette cell, which sets how light reflects from it. */
+export type CellMaterial = "skin" | "hair" | "metal" | "cloth";
+
+/** Roughness / metallic per class (follows the Seasons of Home art bible's material table). */
+export const MATERIALS: Record<CellMaterial, { roughness: number; metallic: number }> = {
+  skin: { roughness: 0.82, metallic: 0 },
+  hair: { roughness: 0.78, metallic: 0 },
+  metal: { roughness: 0.42, metallic: 0.6 },
+  cloth: { roughness: 0.92, metallic: 0 },
+};
+
+/** Hair/skin from the detected roles; low-saturation mid greys are metal (KayKit steel); the rest is matte cloth/leather. */
+export function classifyCell(cell: number, colour: string, roles?: { hair?: number[]; skin?: number[] }): CellMaterial {
+  if (roles?.skin?.includes(cell)) return "skin";
+  if (roles?.hair?.includes(cell)) return "hair";
+  const [r, g, b] = parseHex(colour);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const saturation = max === 0 ? 0 : (max - min) / max;
+  if (saturation < 0.15 && max >= 0.35 * 255 && max <= 0.85 * 255) return "metal";
+  return "cloth";
+}
+
+/**
+ * glTF-style ORM map for a palette texture: every cell gets its class's roughness (G) and
+ * metallic (B); R (occlusion) is left at 255 because occlusion is baked into the colour.
+ */
+export function materialMap(width: number, height: number, grid: [number, number], cells: { cell: number; colour: string }[], roles?: { hair?: number[]; skin?: number[] }): RgbaImage {
+  const [cols, rows] = grid;
+  const out = createImage(width, height);
+  const cw = Math.floor(width / cols), ch = Math.floor(height / rows);
+  const byCell = new Map(cells.map((c) => [c.cell, MATERIALS[classifyCell(c.cell, c.colour, roles)]]));
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const cell = Math.min(rows - 1, Math.floor(y / ch)) * cols + Math.min(cols - 1, Math.floor(x / cw));
+      const m = byCell.get(cell) ?? MATERIALS.cloth;
+      out.data.set([255, Math.round(m.roughness * 255), Math.round(m.metallic * 255), 255], (y * width + x) * 4);
+    }
+  return out;
+}
+
 /** Godot animation-name friendly: "Walking_A" -> "walking_a". */
 function snakeName(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
@@ -342,17 +386,27 @@ export async function composeCharacter3d(lib: RigLibrary, raw: Character3dInput,
     const blenderParts = parts.map((p) => {
       if (p.procedural) return { slot: p.slot, procedural: p.procedural.style, color: p.procedural.color, fit: p.procedural.fit, bone: p.bone };
       let texture: string | null = null;
-      if (p.tints.length && p.texture) {
+      let orm: string | null = null;
+      if (p.texture && (p.tints.length || input.look === "crafted")) {
         let image = readPng(p.texture);
         for (const t of p.tints) image = tintCells(image, grid, t.cells, t.color);
-        texture = join(work, `${p.slot}.png`);
-        writePng(texture, image);
+        if (p.tints.length) {
+          texture = join(work, `${p.slot}.png`);
+          writePng(texture, image);
+        }
+        if (input.look === "crafted") {
+          const source = lib.manifest.parts[p.slot]![p.id]!;
+          orm = join(work, `${p.slot}_orm.png`);
+          writePng(orm, materialMap(image.width, image.height, grid, source.cells, source.roles));
+        }
       }
-      return { slot: p.slot, file: p.file, objects: p.objects, texture, bone: p.bone, attach: p.attach };
+      return { slot: p.slot, file: p.file, objects: p.objects, texture, orm, bone: p.bone, attach: p.attach };
     });
     const glb = join(work, `${input.name}.glb`);
     const spec = {
       parts: blenderParts,
+      look: input.look,
+      bake_dir: join(work, "bake"),
       animations: animations.map((a) => ({ file: a.file, clips: a.clips.map((c) => c.name) })),
       out: input.glb ? glb : null,
       sheet: input.sheet ? {
@@ -361,7 +415,7 @@ export async function composeCharacter3d(lib: RigLibrary, raw: Character3dInput,
         frames: input.sheet.frames,
         size: input.sheet.size,
         elevation: input.sheet.elevation,
-        style: input.sheet.style,
+        outline: input.sheet.outline,
         normals: input.sheet.normals,
         samples: input.sheet.samples,
         pixels_per_unit: input.sheet.pixelsPerUnit ?? null,

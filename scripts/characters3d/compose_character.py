@@ -5,15 +5,16 @@
 The spec (written by src/character3d.ts, all paths absolute):
     {
       "parts": [{"slot": "body", "file": ".../Knight.glb", "objects": ["Knight_Body"],
-                 "texture": ".../body.png" | null, "bone": "handslot.r" | null,
-                 "attach": "head" | "tail"},
+                 "texture": ".../body.png" | null, "orm": ".../body_orm.png" | null,
+                 "bone": "handslot.r" | null, "attach": "head" | "tail"},
                 {"slot": "headwear", "procedural": "beanie", "color": "#b8322a",
                  "fit": "head", "bone": "head"}, ...],
+      "look": "crafted" | "flat", "bake_dir": "...",
       "animations": [{"file": ".../Rig_Medium_General.glb", "clips": ["Idle_A", ...]}, ...],
       "out": ".../knight.glb",
       "preview": {"dir": "...", "action": "Walking_A", "frames": 8, "size": 256} | null,
       "sheet": {"dir": "...", "clips": [...], "directions": 8, "frames": 8, "size": 128,
-                "elevation": 30, "style": "painted", "normals": true, "samples": 16,
+                "elevation": 30, "outline": 1.5, "normals": true, "samples": 16,
                 "pixels_per_unit": null} | null
     }
 
@@ -33,6 +34,7 @@ import math
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import craft  # noqa: E402  (baked materials and outlines, next to this script)
 import headwear  # noqa: E402  (procedural hats, next to this script)
 
 # Maps a mesh imported Z-up (glTF +Y baked to +Z) back onto the bone's +Y axis.
@@ -56,8 +58,9 @@ def remove(objects):
             bpy.data.objects.remove(obj, do_unlink=True)
 
 
-def own_material(obj, slot, texture):
-    """Give the part a private copy of each material, optionally pointing at a recoloured texture."""
+def own_material(obj, slot, texture, orm=None):
+    """Give the part a private copy of each material, optionally pointing at a recoloured texture
+    and wiring a per-cell roughness/metallic map (G/B channels, same palette UVs)."""
     for index, mat_slot in enumerate(obj.material_slots):
         source = mat_slot.material
         if source is None:
@@ -70,6 +73,23 @@ def own_material(obj, slot, texture):
             for node in mat.node_tree.nodes:
                 if node.type == "TEX_IMAGE":
                     node.image = image
+        if orm and mat.use_nodes:
+            nodes, links = mat.node_tree.nodes, mat.node_tree.links
+            shader = next((n for n in nodes if n.type == "BSDF_PRINCIPLED"), None)
+            colour = next((n for n in nodes if n.type == "TEX_IMAGE"), None)
+            if shader is not None and colour is not None:
+                image = bpy.data.images.get(f"{slot}_orm") or bpy.data.images.load(orm)
+                image.name = f"{slot}_orm"
+                image.colorspace_settings.name = "Non-Color"
+                data = nodes.new("ShaderNodeTexImage")
+                data.image = image
+                data.interpolation = "Closest"  # cell values, no bleeding between cells
+                if colour.inputs["Vector"].is_linked:
+                    links.new(colour.inputs["Vector"].links[0].from_socket, data.inputs["Vector"])
+                split = nodes.new("ShaderNodeSeparateColor")
+                links.new(data.outputs["Color"], split.inputs["Color"])
+                links.new(split.outputs["Green"], shader.inputs["Roughness"])
+                links.new(split.outputs["Blue"], shader.inputs["Metallic"])
         obj.material_slots[index].material = mat
 
 
@@ -127,7 +147,7 @@ def assemble(spec):
             for mod in obj.modifiers:
                 if mod.type == "ARMATURE":
                     mod.object = base
-            own_material(obj, part["slot"], part.get("texture"))
+            own_material(obj, part["slot"], part.get("texture"), part.get("orm"))
             keep.append(obj)
         missing = sorted(set(wanted) - {base_name(o.name) for o in keep})
         if missing:
@@ -145,6 +165,9 @@ def assemble(spec):
         if part.get("procedural"):
             fit = sorted(by_slot.get(part["fit"], []), key=lambda o: o.name)
             headwear.build(part["procedural"], part["color"], part["slot"], base, part["bone"], fit)
+
+    if spec.get("look", "flat") == "crafted":
+        craft.bake_crafted(base, spec["bake_dir"])
 
     # Animation clips: import each set, keep its actions, drop its mannequin and armature.
     seen = set()
@@ -254,51 +277,6 @@ def render_settings(scene, size, samples):
             setattr(scene.render, flag, False)
 
 
-def paint_materials():
-    """Painted look: brush-stroke value variation and a slight relief over every palette texture.
-
-    Same idea as scripts/buildings/core/painted_materials.py, applied on top of the part's
-    texture (in object space, so strokes follow each part and stay put while it animates)."""
-    for mat in sorted(bpy.data.materials, key=lambda m: m.name):
-        if not mat.use_nodes or mat.get("painted"):
-            continue
-        nodes, links = mat.node_tree.nodes, mat.node_tree.links
-        shader = next((n for n in nodes if n.type == "BSDF_PRINCIPLED"), None)
-        image = next((n for n in nodes if n.type == "TEX_IMAGE"), None)
-        if shader is None:
-            continue
-        coords = nodes.new("ShaderNodeTexCoord")
-        strokes = nodes.new("ShaderNodeTexNoise")
-        strokes.inputs["Scale"].default_value = 7.0
-        strokes.inputs["Detail"].default_value = 2.5
-        strokes.inputs["Roughness"].default_value = 0.6
-        strokes.inputs["Distortion"].default_value = 0.3
-        links.new(coords.outputs["Object"], strokes.inputs["Vector"])
-        tone = nodes.new("ShaderNodeMapRange")  # noise 0..1 -> brightness 0.82..1.14
-        tone.inputs["To Min"].default_value = 0.82
-        tone.inputs["To Max"].default_value = 1.14
-        links.new(strokes.outputs["Fac"], tone.inputs["Value"])
-        mix = nodes.new("ShaderNodeMix")
-        mix.data_type = "RGBA"
-        mix.blend_type = "MULTIPLY"
-        mix.inputs["Factor"].default_value = 1.0
-        if image is not None:
-            links.new(image.outputs["Color"], mix.inputs["A"])
-        else:  # procedural headwear: a flat base colour
-            mix.inputs["A"].default_value = shader.inputs["Base Color"].default_value
-        links.new(tone.outputs["Result"], mix.inputs["B"])
-        links.new(mix.outputs["Result"], shader.inputs["Base Color"])
-        bump = nodes.new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value = 0.25
-        bump.inputs["Distance"].default_value = 0.01
-        links.new(strokes.outputs["Fac"], bump.inputs["Height"])
-        links.new(bump.outputs["Normal"], shader.inputs["Normal"])
-        shader.inputs["Roughness"].default_value = 0.85
-        if "Specular IOR Level" in shader.inputs:
-            shader.inputs["Specular IOR Level"].default_value = 0.1
-        mat["painted"] = True
-
-
 def normal_material():
     """Emission material writing the camera-space normal as colour (Godot normal-map convention)."""
     mat = bpy.data.materials.new("Screen-space normals")
@@ -348,8 +326,6 @@ def render_sheet(armature, config):
     count = int(config["frames"])
     directions = DIRECTIONS[int(config["directions"])]
     elevation = math.radians(float(config["elevation"]))
-    if config.get("style") == "painted":
-        paint_materials()
 
     def samples(action):
         start, end = (int(v) for v in action.frame_range)
@@ -429,6 +405,8 @@ def render_sheet(armature, config):
     out = Path(config["dir"])
     out.mkdir(parents=True, exist_ok=True)
     normals = normal_material() if config.get("normals") else None
+    # Outline: a constant width in output pixels, so metres per pixel x the requested width.
+    outlines = craft.add_outlines(float(config["outline"]) * size / px) if config.get("outline") else []
     layer = bpy.context.view_layer
     meta = {"size": px, "directions": directions, "clips": {}, "pixels_per_unit": round(px / size, 3), "cropped": cropped}
     for action in clips:
@@ -445,6 +423,8 @@ def render_sheet(armature, config):
                 scene.render.filepath = str(out / f"{action.name}__{d}__{i:02d}.png")
                 bpy.ops.render.render(write_still=True)
                 if normals:
+                    for mod in outlines:  # the shell is a line, not surface: keep it out of the normals
+                        mod.show_render = False
                     layer.material_override = normals
                     scene.cycles.use_denoising = False
                     scene.view_settings.view_transform = "Raw"
@@ -452,6 +432,8 @@ def render_sheet(armature, config):
                     bpy.ops.render.render(write_still=True)
                     scene.cycles.use_denoising = True
                     scene.view_settings.view_transform = "Standard"
+                    for mod in outlines:
+                        mod.show_render = True
     layer.material_override = None
     armature.rotation_euler = (0, 0, 0)
     # Where the character's feet (world origin) land in each frame, for the sprite offset.

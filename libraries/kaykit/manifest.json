@@ -1,0 +1,4301 @@
+{
+  "kind": "rig3d",
+  "rig": "Rig_Medium",
+  "bones": [
+    "chest",
+    "foot.l",
+    "foot.r",
+    "hand.l",
+    "hand.r",
+    "handslot.l",
+    "handslot.r",
+    "head",
+    "hips",
+    "lowerarm.l",
+    "lowerarm.r",
+    "lowerleg.l",
+    "lowerleg.r",
+    "root",
+    "spine",
+    "toes.l",
+    "toes.r",
+    "upperarm.l",
+    "upperarm.r",
+    "upperleg.l",
+    "upperleg.r",
+    "wrist.l",
+    "wrist.r"
+  ],
+  "palette": {
+    "grid": [
+      8,
+      4
+    ]
+  },
+  "slots": [
+    {
+      "id": "body",
+      "required": true
+    },
+    {
+      "id": "arms",
+      "required": true
+    },
+    {
+      "id": "legs",
+      "required": true
+    },
+    {
+      "id": "head",
+      "required": true
+    },
+    {
+      "id": "headwear"
+    },
+    {
+      "id": "cape"
+    },
+    {
+      "id": "accessory"
+    },
+    {
+      "id": "right_hand",
+      "bone": "handslot.r"
+    },
+    {
+      "id": "left_hand",
+      "bone": "handslot.l"
+    }
+  ],
+  "defaults": {
+    "parts": {
+      "body": "knight",
+      "arms": "knight",
+      "legs": "knight",
+      "head": "knight"
+    },
+    "animations": [
+      "General",
+      "MovementBasic"
+    ]
+  },
+  "parts": {
+    "body": {
+      "barbarian": {
+        "file": "characters/Barbarian.glb",
+        "objects": [
+          "Barbarian_Body"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.307,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.21,
+            "colour": "#7e5b49"
+          },
+          {
+            "cell": 0,
+            "share": 0.14,
+            "colour": "#f5bc98"
+          },
+          {
+            "cell": 6,
+            "share": 0.122,
+            "colour": "#995841"
+          },
+          {
+            "cell": 10,
+            "share": 0.113,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 7,
+            "share": 0.072,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 15,
+            "share": 0.037,
+            "colour": "#908780"
+          }
+        ]
+      },
+      "knight": {
+        "file": "characters/Knight.glb",
+        "objects": [
+          "Knight_Body"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.279,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 8,
+            "share": 0.258,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 3,
+            "share": 0.18,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 6,
+            "share": 0.084,
+            "colour": "#995841"
+          },
+          {
+            "cell": 15,
+            "share": 0.081,
+            "colour": "#4b5155"
+          },
+          {
+            "cell": 10,
+            "share": 0.078,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 7,
+            "share": 0.041,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "mage": {
+        "file": "characters/Mage.glb",
+        "objects": [
+          "Mage_Body"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.597,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 5,
+            "share": 0.176,
+            "colour": "#b45829"
+          },
+          {
+            "cell": 8,
+            "share": 0.1,
+            "colour": "#47436e"
+          },
+          {
+            "cell": 4,
+            "share": 0.061,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 15,
+            "share": 0.043,
+            "colour": "#2c294c"
+          },
+          {
+            "cell": 16,
+            "share": 0.015,
+            "colour": "#d5dcdf"
+          }
+        ]
+      },
+      "ranger": {
+        "file": "characters/Ranger.glb",
+        "objects": [
+          "Ranger_Body"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.685,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 8,
+            "share": 0.112,
+            "colour": "#2474b4"
+          },
+          {
+            "cell": 7,
+            "share": 0.099,
+            "colour": "#7e5b49"
+          },
+          {
+            "cell": 5,
+            "share": 0.069,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 15,
+            "share": 0.022,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 6,
+            "share": 0.015,
+            "colour": "#e8ceb4"
+          }
+        ]
+      },
+      "rogue": {
+        "file": "characters/Rogue.glb",
+        "objects": [
+          "Rogue_Body"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.282,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 8,
+            "share": 0.272,
+            "colour": "#086254"
+          },
+          {
+            "cell": 6,
+            "share": 0.253,
+            "colour": "#995841"
+          },
+          {
+            "cell": 5,
+            "share": 0.13,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 9,
+            "share": 0.033,
+            "colour": "#008454"
+          },
+          {
+            "cell": 15,
+            "share": 0.03,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "rogue_hooded": {
+        "file": "characters/Rogue_Hooded.glb",
+        "objects": [
+          "RogueHooded_Body"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.261,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 8,
+            "share": 0.251,
+            "colour": "#086254"
+          },
+          {
+            "cell": 6,
+            "share": 0.234,
+            "colour": "#995841"
+          },
+          {
+            "cell": 5,
+            "share": 0.12,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 9,
+            "share": 0.106,
+            "colour": "#008454"
+          },
+          {
+            "cell": 15,
+            "share": 0.028,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "skeleton_mage": {
+        "file": "characters/Skeleton_Mage.glb",
+        "objects": [
+          "Skeleton_Mage_Body"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.903,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 18,
+            "share": 0.035,
+            "colour": "#6c233c"
+          },
+          {
+            "cell": 16,
+            "share": 0.03,
+            "colour": "#e7ceb4"
+          },
+          {
+            "cell": 17,
+            "share": 0.02,
+            "colour": "#575884"
+          },
+          {
+            "cell": 7,
+            "share": 0.012,
+            "colour": "#6c5d54"
+          }
+        ]
+      },
+      "skeleton_minion": {
+        "file": "characters/Skeleton_Minion.glb",
+        "objects": [
+          "Skeleton_Minion_Body"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.53,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 2,
+            "share": 0.202,
+            "colour": "#13191b"
+          },
+          {
+            "cell": 7,
+            "share": 0.165,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 6,
+            "share": 0.097,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_rogue": {
+        "file": "characters/Skeleton_Rogue.glb",
+        "objects": [
+          "Skeleton_Rogue_Body"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 7,
+            "share": 0.775,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 9,
+            "share": 0.133,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 2,
+            "share": 0.093,
+            "colour": "#13191b"
+          }
+        ]
+      },
+      "skeleton_warrior": {
+        "file": "characters/Skeleton_Warrior.glb",
+        "objects": [
+          "Skeleton_Warrior_Body"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 7,
+            "share": 0.452,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 6,
+            "share": 0.287,
+            "colour": "#995842"
+          },
+          {
+            "cell": 9,
+            "share": 0.154,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 2,
+            "share": 0.107,
+            "colour": "#13191b"
+          }
+        ]
+      }
+    },
+    "arms": {
+      "barbarian": {
+        "file": "characters/Barbarian.glb",
+        "objects": [
+          "Barbarian_ArmLeft",
+          "Barbarian_ArmRight"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 23,
+            "share": 0.334,
+            "colour": "#908780"
+          },
+          {
+            "cell": 6,
+            "share": 0.251,
+            "colour": "#995841"
+          },
+          {
+            "cell": 3,
+            "share": 0.212,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 0,
+            "share": 0.103,
+            "colour": "#f5bc98"
+          },
+          {
+            "cell": 10,
+            "share": 0.073,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 13,
+            "share": 0.027,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "knight": {
+        "file": "characters/Knight.glb",
+        "objects": [
+          "Knight_ArmLeft",
+          "Knight_ArmRight"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.521,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 4,
+            "share": 0.241,
+            "colour": "#4b5155"
+          },
+          {
+            "cell": 6,
+            "share": 0.155,
+            "colour": "#995841"
+          },
+          {
+            "cell": 7,
+            "share": 0.084,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "mage": {
+        "file": "characters/Mage.glb",
+        "objects": [
+          "Mage_ArmLeft",
+          "Mage_ArmRight"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 8,
+            "share": 0.801,
+            "colour": "#47436e"
+          },
+          {
+            "cell": 23,
+            "share": 0.118,
+            "colour": "#f5bc98"
+          },
+          {
+            "cell": 4,
+            "share": 0.081,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "ranger": {
+        "file": "characters/Ranger.glb",
+        "objects": [
+          "Ranger_ArmLeft",
+          "Ranger_ArmRight"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 23,
+            "share": 0.449,
+            "colour": "#7e5b49"
+          },
+          {
+            "cell": 6,
+            "share": 0.222,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 0,
+            "share": 0.143,
+            "colour": "#f5bc98"
+          },
+          {
+            "cell": 9,
+            "share": 0.091,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 7,
+            "share": 0.074,
+            "colour": "#7e5b49"
+          },
+          {
+            "cell": 3,
+            "share": 0.022,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "rogue": {
+        "file": "characters/Rogue.glb",
+        "objects": [
+          "Rogue_ArmLeft",
+          "Rogue_ArmRight"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 23,
+            "share": 0.369,
+            "colour": "#995841"
+          },
+          {
+            "cell": 8,
+            "share": 0.207,
+            "colour": "#086254"
+          },
+          {
+            "cell": 5,
+            "share": 0.172,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 3,
+            "share": 0.124,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 9,
+            "share": 0.1,
+            "colour": "#008454"
+          },
+          {
+            "cell": 0,
+            "share": 0.029,
+            "colour": "#f5bc98"
+          }
+        ]
+      },
+      "rogue_hooded": {
+        "file": "characters/Rogue_Hooded.glb",
+        "objects": [
+          "RogueHooded_ArmLeft",
+          "RogueHooded_ArmRight"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 23,
+            "share": 0.369,
+            "colour": "#995841"
+          },
+          {
+            "cell": 8,
+            "share": 0.207,
+            "colour": "#086254"
+          },
+          {
+            "cell": 5,
+            "share": 0.172,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 3,
+            "share": 0.124,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 9,
+            "share": 0.1,
+            "colour": "#008454"
+          },
+          {
+            "cell": 0,
+            "share": 0.029,
+            "colour": "#f5bc98"
+          }
+        ]
+      },
+      "skeleton_mage": {
+        "file": "characters/Skeleton_Mage.glb",
+        "objects": [
+          "Skeleton_Mage_ArmLeft",
+          "Skeleton_Mage_ArmRight"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.908,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 18,
+            "share": 0.061,
+            "colour": "#6c233c"
+          },
+          {
+            "cell": 7,
+            "share": 0.032,
+            "colour": "#6c5d54"
+          }
+        ]
+      },
+      "skeleton_minion": {
+        "file": "characters/Skeleton_Minion.glb",
+        "objects": [
+          "Skeleton_Minion_ArmLeft",
+          "Skeleton_Minion_ArmRight"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 1,
+            "colour": "#ccb198"
+          }
+        ]
+      },
+      "skeleton_rogue": {
+        "file": "characters/Skeleton_Rogue.glb",
+        "objects": [
+          "Skeleton_Rogue_ArmLeft",
+          "Skeleton_Rogue_ArmRight"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.712,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 9,
+            "share": 0.288,
+            "colour": "#ccb198"
+          }
+        ]
+      },
+      "skeleton_warrior": {
+        "file": "characters/Skeleton_Warrior.glb",
+        "objects": [
+          "Skeleton_Warrior_ArmLeft",
+          "Skeleton_Warrior_ArmRight"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.712,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 9,
+            "share": 0.288,
+            "colour": "#ccb198"
+          }
+        ]
+      }
+    },
+    "legs": {
+      "barbarian": {
+        "file": "characters/Barbarian.glb",
+        "objects": [
+          "Barbarian_LegLeft",
+          "Barbarian_LegRight"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 19,
+            "share": 0.562,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 15,
+            "share": 0.39,
+            "colour": "#908780"
+          },
+          {
+            "cell": 14,
+            "share": 0.025,
+            "colour": "#7e5b49"
+          },
+          {
+            "cell": 10,
+            "share": 0.023,
+            "colour": "#d5dcdf"
+          }
+        ]
+      },
+      "knight": {
+        "file": "characters/Knight.glb",
+        "objects": [
+          "Knight_LegLeft",
+          "Knight_LegRight"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.407,
+            "colour": "#4b5155"
+          },
+          {
+            "cell": 3,
+            "share": 0.388,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 6,
+            "share": 0.136,
+            "colour": "#995841"
+          },
+          {
+            "cell": 7,
+            "share": 0.069,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "mage": {
+        "file": "characters/Mage.glb",
+        "objects": [
+          "Mage_LegLeft",
+          "Mage_LegRight"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 19,
+            "share": 0.544,
+            "colour": "#995841"
+          },
+          {
+            "cell": 15,
+            "share": 0.457,
+            "colour": "#2c294c"
+          }
+        ]
+      },
+      "ranger": {
+        "file": "characters/Ranger.glb",
+        "objects": [
+          "Ranger_LegLeft",
+          "Ranger_LegRight"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 19,
+            "share": 0.544,
+            "colour": "#7e5b49"
+          },
+          {
+            "cell": 15,
+            "share": 0.457,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "rogue": {
+        "file": "characters/Rogue.glb",
+        "objects": [
+          "Rogue_LegLeft",
+          "Rogue_LegRight"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 19,
+            "share": 0.544,
+            "colour": "#995841"
+          },
+          {
+            "cell": 15,
+            "share": 0.457,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "rogue_hooded": {
+        "file": "characters/Rogue_Hooded.glb",
+        "objects": [
+          "RogueHooded_LegLeft",
+          "RogueHooded_LegRight"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 19,
+            "share": 0.544,
+            "colour": "#995841"
+          },
+          {
+            "cell": 15,
+            "share": 0.457,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "skeleton_mage": {
+        "file": "characters/Skeleton_Mage.glb",
+        "objects": [
+          "Skeleton_Mage_LegLeft",
+          "Skeleton_Mage_LegRight"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.936,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 7,
+            "share": 0.064,
+            "colour": "#6c5d54"
+          }
+        ]
+      },
+      "skeleton_minion": {
+        "file": "characters/Skeleton_Minion.glb",
+        "objects": [
+          "Skeleton_Minion_LegLeft",
+          "Skeleton_Minion_LegRight"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 7,
+            "share": 0.482,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 9,
+            "share": 0.354,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 6,
+            "share": 0.165,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_rogue": {
+        "file": "characters/Skeleton_Rogue.glb",
+        "objects": [
+          "Skeleton_Rogue_LegLeft",
+          "Skeleton_Rogue_LegRight"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 7,
+            "share": 0.576,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 3,
+            "share": 0.227,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 6,
+            "share": 0.197,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_warrior": {
+        "file": "characters/Skeleton_Warrior.glb",
+        "objects": [
+          "Skeleton_Warrior_LegLeft",
+          "Skeleton_Warrior_LegRight"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.313,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 9,
+            "share": 0.301,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 7,
+            "share": 0.288,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 6,
+            "share": 0.098,
+            "colour": "#995842"
+          }
+        ]
+      }
+    },
+    "head": {
+      "barbarian": {
+        "file": "characters/Barbarian.glb",
+        "objects": [
+          "Barbarian_Head"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 0,
+            "share": 0.571,
+            "colour": "#f5bc98"
+          },
+          {
+            "cell": 1,
+            "share": 0.277,
+            "colour": "#908780"
+          },
+          {
+            "cell": 2,
+            "share": 0.153,
+            "colour": "#13191b"
+          }
+        ]
+      },
+      "knight": {
+        "file": "characters/Knight.glb",
+        "objects": [
+          "Knight_Head"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 1,
+            "share": 0.56,
+            "colour": "#daae7d"
+          },
+          {
+            "cell": 2,
+            "share": 0.231,
+            "colour": "#13191b"
+          },
+          {
+            "cell": 0,
+            "share": 0.208,
+            "colour": "#f5bc98"
+          }
+        ]
+      },
+      "mage": {
+        "file": "characters/Mage.glb",
+        "objects": [
+          "Mage_Head"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 1,
+            "share": 0.602,
+            "colour": "#1c191b"
+          },
+          {
+            "cell": 0,
+            "share": 0.289,
+            "colour": "#f5bc98"
+          },
+          {
+            "cell": 2,
+            "share": 0.109,
+            "colour": "#13191b"
+          }
+        ]
+      },
+      "ranger": {
+        "file": "characters/Ranger.glb",
+        "objects": [
+          "Ranger_Head"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 1,
+            "share": 0.603,
+            "colour": "#995841"
+          },
+          {
+            "cell": 0,
+            "share": 0.237,
+            "colour": "#f5bc98"
+          },
+          {
+            "cell": 2,
+            "share": 0.16,
+            "colour": "#13191b"
+          }
+        ]
+      },
+      "rogue": {
+        "file": "characters/Rogue.glb",
+        "objects": [
+          "Rogue_Head"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 1,
+            "share": 0.408,
+            "colour": "#995841"
+          },
+          {
+            "cell": 0,
+            "share": 0.326,
+            "colour": "#f5bc98"
+          },
+          {
+            "cell": 3,
+            "share": 0.143,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 2,
+            "share": 0.123,
+            "colour": "#13191b"
+          }
+        ]
+      },
+      "rogue_hooded": {
+        "file": "characters/Rogue_Hooded.glb",
+        "objects": [
+          "RogueHooded_Head"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.467,
+            "colour": "#008454"
+          },
+          {
+            "cell": 0,
+            "share": 0.344,
+            "colour": "#f5bc98"
+          },
+          {
+            "cell": 2,
+            "share": 0.158,
+            "colour": "#13191b"
+          },
+          {
+            "cell": 1,
+            "share": 0.032,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "skeleton_mage": {
+        "file": "characters/Skeleton_Mage.glb",
+        "objects": [
+          "Skeleton_Mage_Eyes",
+          "Skeleton_Mage_Jaw"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.5,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 31,
+            "share": 0.5,
+            "colour": "#e3ce75"
+          }
+        ]
+      },
+      "skeleton_minion": {
+        "file": "characters/Skeleton_Minion.glb",
+        "objects": [
+          "Skeleton_Minion_Eyes",
+          "Skeleton_Minion_Head",
+          "Skeleton_Minion_Jaw"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.667,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 31,
+            "share": 0.333,
+            "colour": "#e3ce75"
+          }
+        ]
+      },
+      "skeleton_rogue": {
+        "file": "characters/Skeleton_Rogue.glb",
+        "objects": [
+          "Skeleton_Rogue_Eyes",
+          "Skeleton_Rogue_Head",
+          "Skeleton_Rogue_Jaw"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.667,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 31,
+            "share": 0.333,
+            "colour": "#e3ce75"
+          }
+        ]
+      },
+      "skeleton_warrior": {
+        "file": "characters/Skeleton_Warrior.glb",
+        "objects": [
+          "Skeleton_Warrior_Eyes",
+          "Skeleton_Warrior_Head",
+          "Skeleton_Warrior_Jaw"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.667,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 31,
+            "share": 0.333,
+            "colour": "#e3ce75"
+          }
+        ]
+      }
+    },
+    "headwear": {
+      "knight": {
+        "file": "characters/Knight.glb",
+        "objects": [
+          "Knight_Helmet",
+          "Knight_HelmetVisor"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.975,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 7,
+            "share": 0.025,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "mage": {
+        "file": "characters/Mage.glb",
+        "objects": [
+          "Mage_Hat"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.696,
+            "colour": "#47436e"
+          },
+          {
+            "cell": 5,
+            "share": 0.157,
+            "colour": "#b45829"
+          },
+          {
+            "cell": 3,
+            "share": 0.147,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "rogue_hooded": {
+        "file": "characters/Rogue_Hooded.glb",
+        "objects": [
+          "RogueHooded_Mask"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 8,
+            "share": 1,
+            "colour": "#086254"
+          }
+        ]
+      },
+      "skeleton_mage": {
+        "file": "characters/Skeleton_Mage.glb",
+        "objects": [
+          "Skeleton_Mage_Hat"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 18,
+            "share": 0.814,
+            "colour": "#6c233c"
+          },
+          {
+            "cell": 6,
+            "share": 0.134,
+            "colour": "#995842"
+          },
+          {
+            "cell": 19,
+            "share": 0.053,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_rogue": {
+        "file": "characters/Skeleton_Rogue.glb",
+        "objects": [
+          "Skeleton_Rogue_Hood"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 18,
+            "share": 1,
+            "colour": "#6c233c"
+          }
+        ]
+      },
+      "skeleton_warrior": {
+        "file": "characters/Skeleton_Warrior.glb",
+        "objects": [
+          "Skeleton_Warrior_Helmet"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.448,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 9,
+            "share": 0.329,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 4,
+            "share": 0.14,
+            "colour": "#4d5357"
+          },
+          {
+            "cell": 18,
+            "share": 0.083,
+            "colour": "#6c233c"
+          }
+        ]
+      }
+    },
+    "cape": {
+      "knight": {
+        "file": "characters/Knight.glb",
+        "objects": [
+          "Knight_Cape"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 8,
+            "share": 1,
+            "colour": "#c53944"
+          }
+        ]
+      },
+      "mage": {
+        "file": "characters/Mage.glb",
+        "objects": [
+          "Mage_Cape"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 10,
+            "share": 1,
+            "colour": "#a41a5a"
+          }
+        ]
+      },
+      "ranger": {
+        "file": "characters/Ranger.glb",
+        "objects": [
+          "Ranger_Cape"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 8,
+            "share": 1,
+            "colour": "#2474b4"
+          }
+        ]
+      },
+      "rogue": {
+        "file": "characters/Rogue.glb",
+        "objects": [
+          "Rogue_Cape"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 1,
+            "colour": "#008454"
+          }
+        ]
+      },
+      "rogue_hooded": {
+        "file": "characters/Rogue_Hooded.glb",
+        "objects": [
+          "RogueHooded_Cape"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 1,
+            "colour": "#008454"
+          }
+        ]
+      },
+      "skeleton_minion": {
+        "file": "characters/Skeleton_Minion.glb",
+        "objects": [
+          "Skeleton_Minion_Cloak"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 5,
+            "share": 1,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_rogue": {
+        "file": "characters/Skeleton_Rogue.glb",
+        "objects": [
+          "Skeleton_Rogue_Cape"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 18,
+            "share": 1,
+            "colour": "#6c233c"
+          }
+        ]
+      },
+      "skeleton_warrior": {
+        "file": "characters/Skeleton_Warrior.glb",
+        "objects": [
+          "Skeleton_Warrior_Cloak"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 18,
+            "share": 1,
+            "colour": "#6c233c"
+          }
+        ]
+      }
+    },
+    "accessory": {
+      "barbarian": {
+        "file": "characters/Barbarian.glb",
+        "objects": [
+          "Barbarian_BearHat"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 7,
+            "share": 0.482,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 2,
+            "share": 0.239,
+            "colour": "#13191b"
+          },
+          {
+            "cell": 25,
+            "share": 0.215,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 10,
+            "share": 0.035,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 8,
+            "share": 0.03,
+            "colour": "#9e7771"
+          }
+        ]
+      },
+      "ranger": {
+        "file": "characters/Ranger.glb",
+        "objects": [
+          "Ranger_Quiver"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 8,
+            "share": 0.472,
+            "colour": "#2474b4"
+          },
+          {
+            "cell": 14,
+            "share": 0.409,
+            "colour": "#995841"
+          },
+          {
+            "cell": 13,
+            "share": 0.119,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_mage": {
+        "file": "characters/Skeleton_Mage.glb",
+        "objects": [
+          "Skeleton_Mage_Skull"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.992,
+            "colour": "#ccb198"
+          }
+        ]
+      }
+    },
+    "right_hand": {
+      "skeleton_arrow": {
+        "file": "props/Skeleton_Arrow.gltf",
+        "objects": [
+          "Skeleton_Arrow"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.458,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 11,
+            "share": 0.432,
+            "colour": "#808b90"
+          },
+          {
+            "cell": 5,
+            "share": 0.11,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_arrow_broken": {
+        "file": "props/Skeleton_Arrow_Broken.gltf",
+        "objects": [
+          "Skeleton_Arrow_Broken"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.458,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 11,
+            "share": 0.432,
+            "colour": "#808b90"
+          },
+          {
+            "cell": 5,
+            "share": 0.11,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_arrow_broken_half": {
+        "file": "props/Skeleton_Arrow_Broken_Half.gltf",
+        "objects": [
+          "Skeleton_Arrow_Broken_Half"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.806,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 5,
+            "share": 0.194,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_arrow_half": {
+        "file": "props/Skeleton_Arrow_Half.gltf",
+        "objects": [
+          "Skeleton_Arrow_Half"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.893,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 5,
+            "share": 0.108,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_axe": {
+        "file": "props/Skeleton_Axe.gltf",
+        "objects": [
+          "Skeleton_Axe"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.59,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 7,
+            "share": 0.326,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 6,
+            "share": 0.084,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_blade": {
+        "file": "props/Skeleton_Blade.gltf",
+        "objects": [
+          "Skeleton_Blade"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 22,
+            "share": 0.421,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 3,
+            "share": 0.277,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 11,
+            "share": 0.214,
+            "colour": "#808b90"
+          },
+          {
+            "cell": 6,
+            "share": 0.088,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_crossbow": {
+        "file": "props/Skeleton_Crossbow.gltf",
+        "objects": [
+          "Skeleton_Crossbow"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.636,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 22,
+            "share": 0.242,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 14,
+            "share": 0.122,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_quiver": {
+        "file": "props/Skeleton_Quiver.gltf",
+        "objects": [
+          "Skeleton_Quiver"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.607,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 7,
+            "share": 0.273,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 5,
+            "share": 0.08,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 3,
+            "share": 0.04,
+            "colour": "#7c8081"
+          }
+        ]
+      },
+      "skeleton_shield_large_a": {
+        "file": "props/Skeleton_Shield_Large_A.gltf",
+        "objects": [
+          "Skeleton_Shield_Large_A"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.849,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 7,
+            "share": 0.131,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 6,
+            "share": 0.02,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_shield_large_b": {
+        "file": "props/Skeleton_Shield_Large_B.gltf",
+        "objects": [
+          "Skeleton_Shield_Large_B"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.448,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 21,
+            "share": 0.356,
+            "colour": "#7e726a"
+          },
+          {
+            "cell": 7,
+            "share": 0.196,
+            "colour": "#6c5d54"
+          }
+        ]
+      },
+      "skeleton_shield_small_a": {
+        "file": "props/Skeleton_Shield_Small_A.gltf",
+        "objects": [
+          "Skeleton_Shield_Small_A"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.61,
+            "colour": "#808b90"
+          },
+          {
+            "cell": 20,
+            "share": 0.39,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_shield_small_b": {
+        "file": "props/Skeleton_Shield_Small_B.gltf",
+        "objects": [
+          "Skeleton_Shield_Small_B"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.498,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 11,
+            "share": 0.269,
+            "colour": "#808b90"
+          },
+          {
+            "cell": 20,
+            "share": 0.172,
+            "colour": "#995842"
+          },
+          {
+            "cell": 5,
+            "share": 0.06,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_staff": {
+        "file": "props/Skeleton_Staff.gltf",
+        "objects": [
+          "Skeleton_Staff"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.826,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 13,
+            "share": 0.134,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 22,
+            "share": 0.03,
+            "colour": "#6c5d54"
+          }
+        ]
+      },
+      "arrow_bow": {
+        "file": "props/arrow_bow.gltf",
+        "objects": [
+          "arrow_bow"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.495,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 17,
+            "share": 0.384,
+            "colour": "#2474b4"
+          },
+          {
+            "cell": 13,
+            "share": 0.122,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "arrow_bow_bundle": {
+        "file": "props/arrow_bow_bundle.gltf",
+        "objects": [
+          "arrow_bow_bundle"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.435,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 17,
+            "share": 0.432,
+            "colour": "#2474b4"
+          },
+          {
+            "cell": 13,
+            "share": 0.09,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 14,
+            "share": 0.043,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "arrow_crossbow": {
+        "file": "props/arrow_crossbow.gltf",
+        "objects": [
+          "arrow_crossbow"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.495,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 17,
+            "share": 0.384,
+            "colour": "#008454"
+          },
+          {
+            "cell": 13,
+            "share": 0.122,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "arrow_crossbow_bundle": {
+        "file": "props/arrow_crossbow_bundle.gltf",
+        "objects": [
+          "arrow_crossbow_bundle"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.435,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 17,
+            "share": 0.432,
+            "colour": "#008454"
+          },
+          {
+            "cell": 13,
+            "share": 0.09,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 14,
+            "share": 0.043,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "axe_1handed": {
+        "file": "props/axe_1handed.gltf",
+        "objects": [
+          "axe_1handed"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.479,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 18,
+            "share": 0.281,
+            "colour": "#4d6c83"
+          },
+          {
+            "cell": 13,
+            "share": 0.241,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "axe_2handed": {
+        "file": "props/axe_2handed.gltf",
+        "objects": [
+          "axe_2handed"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 16,
+            "share": 0.343,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 18,
+            "share": 0.322,
+            "colour": "#4d6c83"
+          },
+          {
+            "cell": 11,
+            "share": 0.216,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.119,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "bow": {
+        "file": "props/bow.gltf",
+        "objects": [
+          "bow"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 14,
+            "share": 0.91,
+            "colour": "#995841"
+          },
+          {
+            "cell": 17,
+            "share": 0.09,
+            "colour": "#2474b4"
+          }
+        ]
+      },
+      "bow_with_string": {
+        "file": "props/bow_withString.gltf",
+        "objects": [
+          "bow_withString"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 14,
+            "share": 0.65,
+            "colour": "#995841"
+          },
+          {
+            "cell": 18,
+            "share": 0.282,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 17,
+            "share": 0.068,
+            "colour": "#2474b4"
+          }
+        ]
+      },
+      "crossbow_1handed": {
+        "file": "props/crossbow_1handed.gltf",
+        "objects": [
+          "crossbow_1handed"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 14,
+            "share": 0.401,
+            "colour": "#995841"
+          },
+          {
+            "cell": 13,
+            "share": 0.339,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 16,
+            "share": 0.207,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 11,
+            "share": 0.054,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "crossbow_2handed": {
+        "file": "props/crossbow_2handed.gltf",
+        "objects": [
+          "crossbow_2handed"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 14,
+            "share": 0.373,
+            "colour": "#995841"
+          },
+          {
+            "cell": 13,
+            "share": 0.304,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 16,
+            "share": 0.185,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 11,
+            "share": 0.138,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "dagger": {
+        "file": "props/dagger.gltf",
+        "objects": [
+          "dagger"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 14,
+            "share": 0.492,
+            "colour": "#995841"
+          },
+          {
+            "cell": 11,
+            "share": 0.328,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 10,
+            "share": 0.18,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "mug_empty": {
+        "file": "props/mug_empty.gltf",
+        "objects": [
+          "mug_empty"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 13,
+            "share": 0.808,
+            "colour": "#995841"
+          },
+          {
+            "cell": 11,
+            "share": 0.192,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "mug_full": {
+        "file": "props/mug_full.gltf",
+        "objects": [
+          "mug_full"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 13,
+            "share": 0.51,
+            "colour": "#995841"
+          },
+          {
+            "cell": 25,
+            "share": 0.372,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 11,
+            "share": 0.118,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "quiver": {
+        "file": "props/quiver.gltf",
+        "objects": [
+          "quiver"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 17,
+            "share": 0.63,
+            "colour": "#008454"
+          },
+          {
+            "cell": 14,
+            "share": 0.287,
+            "colour": "#995841"
+          },
+          {
+            "cell": 13,
+            "share": 0.083,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "shield_badge": {
+        "file": "props/shield_badge.gltf",
+        "objects": [
+          "shield_badge"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.518,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.278,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 13,
+            "share": 0.204,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "shield_badge_color": {
+        "file": "props/shield_badge_color.gltf",
+        "objects": [
+          "shield_badge_color"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.339,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 16,
+            "share": 0.239,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 18,
+            "share": 0.239,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 14,
+            "share": 0.182,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "shield_round": {
+        "file": "props/shield_round.gltf",
+        "objects": [
+          "shield_round"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.569,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.245,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 13,
+            "share": 0.186,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "shield_round_barbarian": {
+        "file": "props/shield_round_barbarian.gltf",
+        "objects": [
+          "shield_round_barbarian"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.388,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.228,
+            "colour": "#7e5b49"
+          },
+          {
+            "cell": 12,
+            "share": 0.219,
+            "colour": "#908780"
+          },
+          {
+            "cell": 18,
+            "share": 0.086,
+            "colour": "#4d6c83"
+          },
+          {
+            "cell": 16,
+            "share": 0.08,
+            "colour": "#d5dcdf"
+          }
+        ]
+      },
+      "shield_round_color": {
+        "file": "props/shield_round_color.gltf",
+        "objects": [
+          "shield_round_color"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.607,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.228,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 18,
+            "share": 0.086,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 16,
+            "share": 0.08,
+            "colour": "#d5dcdf"
+          }
+        ]
+      },
+      "shield_spikes": {
+        "file": "props/shield_spikes.gltf",
+        "objects": [
+          "shield_spikes"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.741,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.15,
+            "colour": "#995841"
+          },
+          {
+            "cell": 14,
+            "share": 0.109,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "shield_spikes_color": {
+        "file": "props/shield_spikes_color.gltf",
+        "objects": [
+          "shield_spikes_color"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.741,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 18,
+            "share": 0.15,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 14,
+            "share": 0.109,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "shield_square": {
+        "file": "props/shield_square.gltf",
+        "objects": [
+          "shield_square"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.671,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.236,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 13,
+            "share": 0.093,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "shield_square_color": {
+        "file": "props/shield_square_color.gltf",
+        "objects": [
+          "shield_square_color"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.671,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.236,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 18,
+            "share": 0.093,
+            "colour": "#c53944"
+          }
+        ]
+      },
+      "smokebomb": {
+        "file": "props/smokebomb.gltf",
+        "objects": [
+          "smokebomb"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 22,
+            "share": 0.884,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 13,
+            "share": 0.116,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "spellbook_closed": {
+        "file": "props/spellbook_closed.gltf",
+        "objects": [
+          "spellbook_closed"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.796,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.152,
+            "colour": "#995841"
+          },
+          {
+            "cell": 16,
+            "share": 0.032,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 17,
+            "share": 0.021,
+            "colour": "#a41a5a"
+          }
+        ]
+      },
+      "spellbook_open": {
+        "file": "props/spellbook_open.gltf",
+        "objects": [
+          "spellbook_open"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.685,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.189,
+            "colour": "#995841"
+          },
+          {
+            "cell": 16,
+            "share": 0.108,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 17,
+            "share": 0.018,
+            "colour": "#a41a5a"
+          }
+        ]
+      },
+      "staff": {
+        "file": "props/staff.gltf",
+        "objects": [
+          "staff"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 22,
+            "share": 0.447,
+            "colour": "#69b36f"
+          },
+          {
+            "cell": 13,
+            "share": 0.314,
+            "colour": "#995841"
+          },
+          {
+            "cell": 11,
+            "share": 0.166,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 18,
+            "share": 0.073,
+            "colour": "#2e6d74"
+          }
+        ]
+      },
+      "sword_1handed": {
+        "file": "props/sword_1handed.gltf",
+        "objects": [
+          "sword_1handed"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.743,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.257,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "sword_2handed": {
+        "file": "props/sword_2handed.gltf",
+        "objects": [
+          "sword_2handed"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 18,
+            "share": 0.39,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 11,
+            "share": 0.307,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.304,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "sword_2handed_color": {
+        "file": "props/sword_2handed_color.gltf",
+        "objects": [
+          "sword_2handed_color"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 18,
+            "share": 0.39,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 13,
+            "share": 0.304,
+            "colour": "#995841"
+          },
+          {
+            "cell": 12,
+            "share": 0.192,
+            "colour": "#e9b95d"
+          },
+          {
+            "cell": 11,
+            "share": 0.115,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "wand": {
+        "file": "props/wand.gltf",
+        "objects": [
+          "wand"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 13,
+            "share": 0.563,
+            "colour": "#995841"
+          },
+          {
+            "cell": 18,
+            "share": 0.437,
+            "colour": "#2e6d74"
+          }
+        ]
+      }
+    },
+    "left_hand": {
+      "skeleton_arrow": {
+        "file": "props/Skeleton_Arrow.gltf",
+        "objects": [
+          "Skeleton_Arrow"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.458,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 11,
+            "share": 0.432,
+            "colour": "#808b90"
+          },
+          {
+            "cell": 5,
+            "share": 0.11,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_arrow_broken": {
+        "file": "props/Skeleton_Arrow_Broken.gltf",
+        "objects": [
+          "Skeleton_Arrow_Broken"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.458,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 11,
+            "share": 0.432,
+            "colour": "#808b90"
+          },
+          {
+            "cell": 5,
+            "share": 0.11,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_arrow_broken_half": {
+        "file": "props/Skeleton_Arrow_Broken_Half.gltf",
+        "objects": [
+          "Skeleton_Arrow_Broken_Half"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.806,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 5,
+            "share": 0.194,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_arrow_half": {
+        "file": "props/Skeleton_Arrow_Half.gltf",
+        "objects": [
+          "Skeleton_Arrow_Half"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.893,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 5,
+            "share": 0.108,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_axe": {
+        "file": "props/Skeleton_Axe.gltf",
+        "objects": [
+          "Skeleton_Axe"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.59,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 7,
+            "share": 0.326,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 6,
+            "share": 0.084,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_blade": {
+        "file": "props/Skeleton_Blade.gltf",
+        "objects": [
+          "Skeleton_Blade"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 22,
+            "share": 0.421,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 3,
+            "share": 0.277,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 11,
+            "share": 0.214,
+            "colour": "#808b90"
+          },
+          {
+            "cell": 6,
+            "share": 0.088,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_crossbow": {
+        "file": "props/Skeleton_Crossbow.gltf",
+        "objects": [
+          "Skeleton_Crossbow"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.636,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 22,
+            "share": 0.242,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 14,
+            "share": 0.122,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_quiver": {
+        "file": "props/Skeleton_Quiver.gltf",
+        "objects": [
+          "Skeleton_Quiver"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.607,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 7,
+            "share": 0.273,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 5,
+            "share": 0.08,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 3,
+            "share": 0.04,
+            "colour": "#7c8081"
+          }
+        ]
+      },
+      "skeleton_shield_large_a": {
+        "file": "props/Skeleton_Shield_Large_A.gltf",
+        "objects": [
+          "Skeleton_Shield_Large_A"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.849,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 7,
+            "share": 0.131,
+            "colour": "#6c5d54"
+          },
+          {
+            "cell": 6,
+            "share": 0.02,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_shield_large_b": {
+        "file": "props/Skeleton_Shield_Large_B.gltf",
+        "objects": [
+          "Skeleton_Shield_Large_B"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 3,
+            "share": 0.448,
+            "colour": "#7c8081"
+          },
+          {
+            "cell": 21,
+            "share": 0.356,
+            "colour": "#7e726a"
+          },
+          {
+            "cell": 7,
+            "share": 0.196,
+            "colour": "#6c5d54"
+          }
+        ]
+      },
+      "skeleton_shield_small_a": {
+        "file": "props/Skeleton_Shield_Small_A.gltf",
+        "objects": [
+          "Skeleton_Shield_Small_A"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.61,
+            "colour": "#808b90"
+          },
+          {
+            "cell": 20,
+            "share": 0.39,
+            "colour": "#995842"
+          }
+        ]
+      },
+      "skeleton_shield_small_b": {
+        "file": "props/Skeleton_Shield_Small_B.gltf",
+        "objects": [
+          "Skeleton_Shield_Small_B"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 15,
+            "share": 0.498,
+            "colour": "#ac2741"
+          },
+          {
+            "cell": 11,
+            "share": 0.269,
+            "colour": "#808b90"
+          },
+          {
+            "cell": 20,
+            "share": 0.172,
+            "colour": "#995842"
+          },
+          {
+            "cell": 5,
+            "share": 0.06,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "skeleton_staff": {
+        "file": "props/Skeleton_Staff.gltf",
+        "objects": [
+          "Skeleton_Staff"
+        ],
+        "texture": "textures/skeleton_texture.png",
+        "cells": [
+          {
+            "cell": 9,
+            "share": 0.826,
+            "colour": "#ccb198"
+          },
+          {
+            "cell": 13,
+            "share": 0.134,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 22,
+            "share": 0.03,
+            "colour": "#6c5d54"
+          }
+        ]
+      },
+      "arrow_bow": {
+        "file": "props/arrow_bow.gltf",
+        "objects": [
+          "arrow_bow"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.495,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 17,
+            "share": 0.384,
+            "colour": "#2474b4"
+          },
+          {
+            "cell": 13,
+            "share": 0.122,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "arrow_bow_bundle": {
+        "file": "props/arrow_bow_bundle.gltf",
+        "objects": [
+          "arrow_bow_bundle"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.435,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 17,
+            "share": 0.432,
+            "colour": "#2474b4"
+          },
+          {
+            "cell": 13,
+            "share": 0.09,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 14,
+            "share": 0.043,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "arrow_crossbow": {
+        "file": "props/arrow_crossbow.gltf",
+        "objects": [
+          "arrow_crossbow"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.495,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 17,
+            "share": 0.384,
+            "colour": "#008454"
+          },
+          {
+            "cell": 13,
+            "share": 0.122,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "arrow_crossbow_bundle": {
+        "file": "props/arrow_crossbow_bundle.gltf",
+        "objects": [
+          "arrow_crossbow_bundle"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.435,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 17,
+            "share": 0.432,
+            "colour": "#008454"
+          },
+          {
+            "cell": 13,
+            "share": 0.09,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 14,
+            "share": 0.043,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "axe_1handed": {
+        "file": "props/axe_1handed.gltf",
+        "objects": [
+          "axe_1handed"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.479,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 18,
+            "share": 0.281,
+            "colour": "#4d6c83"
+          },
+          {
+            "cell": 13,
+            "share": 0.241,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "axe_2handed": {
+        "file": "props/axe_2handed.gltf",
+        "objects": [
+          "axe_2handed"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 16,
+            "share": 0.343,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 18,
+            "share": 0.322,
+            "colour": "#4d6c83"
+          },
+          {
+            "cell": 11,
+            "share": 0.216,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.119,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "bow": {
+        "file": "props/bow.gltf",
+        "objects": [
+          "bow"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 14,
+            "share": 0.91,
+            "colour": "#995841"
+          },
+          {
+            "cell": 17,
+            "share": 0.09,
+            "colour": "#2474b4"
+          }
+        ]
+      },
+      "bow_with_string": {
+        "file": "props/bow_withString.gltf",
+        "objects": [
+          "bow_withString"
+        ],
+        "texture": "textures/ranger_texture.png",
+        "cells": [
+          {
+            "cell": 14,
+            "share": 0.65,
+            "colour": "#995841"
+          },
+          {
+            "cell": 18,
+            "share": 0.282,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 17,
+            "share": 0.068,
+            "colour": "#2474b4"
+          }
+        ]
+      },
+      "crossbow_1handed": {
+        "file": "props/crossbow_1handed.gltf",
+        "objects": [
+          "crossbow_1handed"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 14,
+            "share": 0.401,
+            "colour": "#995841"
+          },
+          {
+            "cell": 13,
+            "share": 0.339,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 16,
+            "share": 0.207,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 11,
+            "share": 0.054,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "crossbow_2handed": {
+        "file": "props/crossbow_2handed.gltf",
+        "objects": [
+          "crossbow_2handed"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 14,
+            "share": 0.373,
+            "colour": "#995841"
+          },
+          {
+            "cell": 13,
+            "share": 0.304,
+            "colour": "#b27052"
+          },
+          {
+            "cell": 16,
+            "share": 0.185,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 11,
+            "share": 0.138,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "dagger": {
+        "file": "props/dagger.gltf",
+        "objects": [
+          "dagger"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 14,
+            "share": 0.492,
+            "colour": "#995841"
+          },
+          {
+            "cell": 11,
+            "share": 0.328,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 10,
+            "share": 0.18,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "mug_empty": {
+        "file": "props/mug_empty.gltf",
+        "objects": [
+          "mug_empty"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 13,
+            "share": 0.808,
+            "colour": "#995841"
+          },
+          {
+            "cell": 11,
+            "share": 0.192,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "mug_full": {
+        "file": "props/mug_full.gltf",
+        "objects": [
+          "mug_full"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 13,
+            "share": 0.51,
+            "colour": "#995841"
+          },
+          {
+            "cell": 25,
+            "share": 0.372,
+            "colour": "#e8ceb4"
+          },
+          {
+            "cell": 11,
+            "share": 0.118,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "quiver": {
+        "file": "props/quiver.gltf",
+        "objects": [
+          "quiver"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 17,
+            "share": 0.63,
+            "colour": "#008454"
+          },
+          {
+            "cell": 14,
+            "share": 0.287,
+            "colour": "#995841"
+          },
+          {
+            "cell": 13,
+            "share": 0.083,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "shield_badge": {
+        "file": "props/shield_badge.gltf",
+        "objects": [
+          "shield_badge"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.518,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.278,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 13,
+            "share": 0.204,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "shield_badge_color": {
+        "file": "props/shield_badge_color.gltf",
+        "objects": [
+          "shield_badge_color"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.339,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 16,
+            "share": 0.239,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 18,
+            "share": 0.239,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 14,
+            "share": 0.182,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "shield_round": {
+        "file": "props/shield_round.gltf",
+        "objects": [
+          "shield_round"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.569,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.245,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 13,
+            "share": 0.186,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "shield_round_barbarian": {
+        "file": "props/shield_round_barbarian.gltf",
+        "objects": [
+          "shield_round_barbarian"
+        ],
+        "texture": "textures/barbarian_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.388,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.228,
+            "colour": "#7e5b49"
+          },
+          {
+            "cell": 12,
+            "share": 0.219,
+            "colour": "#908780"
+          },
+          {
+            "cell": 18,
+            "share": 0.086,
+            "colour": "#4d6c83"
+          },
+          {
+            "cell": 16,
+            "share": 0.08,
+            "colour": "#d5dcdf"
+          }
+        ]
+      },
+      "shield_round_color": {
+        "file": "props/shield_round_color.gltf",
+        "objects": [
+          "shield_round_color"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.607,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.228,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 18,
+            "share": 0.086,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 16,
+            "share": 0.08,
+            "colour": "#d5dcdf"
+          }
+        ]
+      },
+      "shield_spikes": {
+        "file": "props/shield_spikes.gltf",
+        "objects": [
+          "shield_spikes"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.741,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.15,
+            "colour": "#995841"
+          },
+          {
+            "cell": 14,
+            "share": 0.109,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "shield_spikes_color": {
+        "file": "props/shield_spikes_color.gltf",
+        "objects": [
+          "shield_spikes_color"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.741,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 18,
+            "share": 0.15,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 14,
+            "share": 0.109,
+            "colour": "#6b5d53"
+          }
+        ]
+      },
+      "shield_square": {
+        "file": "props/shield_square.gltf",
+        "objects": [
+          "shield_square"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.671,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.236,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 13,
+            "share": 0.093,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "shield_square_color": {
+        "file": "props/shield_square_color.gltf",
+        "objects": [
+          "shield_square_color"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.671,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 14,
+            "share": 0.236,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 18,
+            "share": 0.093,
+            "colour": "#c53944"
+          }
+        ]
+      },
+      "smokebomb": {
+        "file": "props/smokebomb.gltf",
+        "objects": [
+          "smokebomb"
+        ],
+        "texture": "textures/rogue_texture.png",
+        "cells": [
+          {
+            "cell": 22,
+            "share": 0.884,
+            "colour": "#6b5d53"
+          },
+          {
+            "cell": 13,
+            "share": 0.116,
+            "colour": "#b27052"
+          }
+        ]
+      },
+      "spellbook_closed": {
+        "file": "props/spellbook_closed.gltf",
+        "objects": [
+          "spellbook_closed"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.796,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.152,
+            "colour": "#995841"
+          },
+          {
+            "cell": 16,
+            "share": 0.032,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 17,
+            "share": 0.021,
+            "colour": "#a41a5a"
+          }
+        ]
+      },
+      "spellbook_open": {
+        "file": "props/spellbook_open.gltf",
+        "objects": [
+          "spellbook_open"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.685,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.189,
+            "colour": "#995841"
+          },
+          {
+            "cell": 16,
+            "share": 0.108,
+            "colour": "#d5dcdf"
+          },
+          {
+            "cell": 17,
+            "share": 0.018,
+            "colour": "#a41a5a"
+          }
+        ]
+      },
+      "staff": {
+        "file": "props/staff.gltf",
+        "objects": [
+          "staff"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 22,
+            "share": 0.447,
+            "colour": "#69b36f"
+          },
+          {
+            "cell": 13,
+            "share": 0.314,
+            "colour": "#995841"
+          },
+          {
+            "cell": 11,
+            "share": 0.166,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 18,
+            "share": 0.073,
+            "colour": "#2e6d74"
+          }
+        ]
+      },
+      "sword_1handed": {
+        "file": "props/sword_1handed.gltf",
+        "objects": [
+          "sword_1handed"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 11,
+            "share": 0.743,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.257,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "sword_2handed": {
+        "file": "props/sword_2handed.gltf",
+        "objects": [
+          "sword_2handed"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 18,
+            "share": 0.39,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 11,
+            "share": 0.307,
+            "colour": "#828c91"
+          },
+          {
+            "cell": 13,
+            "share": 0.304,
+            "colour": "#995841"
+          }
+        ]
+      },
+      "sword_2handed_color": {
+        "file": "props/sword_2handed_color.gltf",
+        "objects": [
+          "sword_2handed_color"
+        ],
+        "texture": "textures/knight_texture.png",
+        "cells": [
+          {
+            "cell": 18,
+            "share": 0.39,
+            "colour": "#c53944"
+          },
+          {
+            "cell": 13,
+            "share": 0.304,
+            "colour": "#995841"
+          },
+          {
+            "cell": 12,
+            "share": 0.192,
+            "colour": "#e9b95d"
+          },
+          {
+            "cell": 11,
+            "share": 0.115,
+            "colour": "#828c91"
+          }
+        ]
+      },
+      "wand": {
+        "file": "props/wand.gltf",
+        "objects": [
+          "wand"
+        ],
+        "texture": "textures/mage_texture.png",
+        "cells": [
+          {
+            "cell": 13,
+            "share": 0.563,
+            "colour": "#995841"
+          },
+          {
+            "cell": 18,
+            "share": 0.437,
+            "colour": "#2e6d74"
+          }
+        ]
+      }
+    }
+  },
+  "animationSets": {
+    "CombatMelee": {
+      "file": "animations/Rig_Medium_CombatMelee.glb",
+      "clips": [
+        {
+          "name": "Melee_1H_Attack_Chop",
+          "frames": 26
+        },
+        {
+          "name": "Melee_1H_Attack_Jump_Chop",
+          "frames": 33
+        },
+        {
+          "name": "Melee_1H_Attack_Slice_Diagonal",
+          "frames": 25
+        },
+        {
+          "name": "Melee_1H_Attack_Slice_Horizontal",
+          "frames": 33
+        },
+        {
+          "name": "Melee_1H_Attack_Stab",
+          "frames": 39
+        },
+        {
+          "name": "Melee_2H_Attack_Chop",
+          "frames": 40
+        },
+        {
+          "name": "Melee_2H_Attack_Slice",
+          "frames": 27
+        },
+        {
+          "name": "Melee_2H_Attack_Spin",
+          "frames": 58
+        },
+        {
+          "name": "Melee_2H_Attack_Spinning",
+          "frames": 17
+        },
+        {
+          "name": "Melee_2H_Attack_Stab",
+          "frames": 39
+        },
+        {
+          "name": "Melee_2H_Idle",
+          "frames": 26
+        },
+        {
+          "name": "Melee_Block",
+          "frames": 26
+        },
+        {
+          "name": "Melee_Block_Attack",
+          "frames": 26
+        },
+        {
+          "name": "Melee_Block_Hit",
+          "frames": 26
+        },
+        {
+          "name": "Melee_Blocking",
+          "frames": 26
+        },
+        {
+          "name": "Melee_Dualwield_Attack_Chop",
+          "frames": 31
+        },
+        {
+          "name": "Melee_Dualwield_Attack_Slice",
+          "frames": 29
+        },
+        {
+          "name": "Melee_Dualwield_Attack_Stab",
+          "frames": 39
+        },
+        {
+          "name": "Melee_Unarmed_Attack_Kick",
+          "frames": 23
+        },
+        {
+          "name": "Melee_Unarmed_Attack_Punch_A",
+          "frames": 29
+        },
+        {
+          "name": "Melee_Unarmed_Idle",
+          "frames": 26
+        }
+      ]
+    },
+    "CombatRanged": {
+      "file": "animations/Rig_Medium_CombatRanged.glb",
+      "clips": [
+        {
+          "name": "Ranged_1H_Aiming",
+          "frames": 26
+        },
+        {
+          "name": "Ranged_1H_Reload",
+          "frames": 29
+        },
+        {
+          "name": "Ranged_1H_Shoot",
+          "frames": 26
+        },
+        {
+          "name": "Ranged_1H_Shooting",
+          "frames": 39
+        },
+        {
+          "name": "Ranged_2H_Aiming",
+          "frames": 39
+        },
+        {
+          "name": "Ranged_2H_Reload",
+          "frames": 39
+        },
+        {
+          "name": "Ranged_2H_Shoot",
+          "frames": 26
+        },
+        {
+          "name": "Ranged_2H_Shooting",
+          "frames": 26
+        },
+        {
+          "name": "Ranged_Bow_Aiming_Idle",
+          "frames": 45
+        },
+        {
+          "name": "Ranged_Bow_Draw",
+          "frames": 33
+        },
+        {
+          "name": "Ranged_Bow_Draw_Up",
+          "frames": 33
+        },
+        {
+          "name": "Ranged_Bow_Idle",
+          "frames": 38
+        },
+        {
+          "name": "Ranged_Bow_Release",
+          "frames": 33
+        },
+        {
+          "name": "Ranged_Bow_Release_Up",
+          "frames": 33
+        },
+        {
+          "name": "Ranged_Magic_Raise",
+          "frames": 51
+        },
+        {
+          "name": "Ranged_Magic_Shoot",
+          "frames": 23
+        },
+        {
+          "name": "Ranged_Magic_Spellcasting",
+          "frames": 17
+        },
+        {
+          "name": "Ranged_Magic_Spellcasting_Long",
+          "frames": 61
+        },
+        {
+          "name": "Ranged_Magic_Summon",
+          "frames": 104
+        }
+      ]
+    },
+    "General": {
+      "file": "animations/Rig_Medium_General.glb",
+      "clips": [
+        {
+          "name": "Death_A",
+          "frames": 20
+        },
+        {
+          "name": "Death_A_Pose",
+          "frames": 1
+        },
+        {
+          "name": "Death_B",
+          "frames": 64
+        },
+        {
+          "name": "Death_B_Pose",
+          "frames": 1
+        },
+        {
+          "name": "Hit_A",
+          "frames": 17
+        },
+        {
+          "name": "Hit_B",
+          "frames": 21
+        },
+        {
+          "name": "Idle_A",
+          "frames": 26
+        },
+        {
+          "name": "Idle_B",
+          "frames": 52
+        },
+        {
+          "name": "Interact",
+          "frames": 32
+        },
+        {
+          "name": "PickUp",
+          "frames": 32
+        },
+        {
+          "name": "Spawn_Air",
+          "frames": 32
+        },
+        {
+          "name": "Spawn_Ground",
+          "frames": 32
+        },
+        {
+          "name": "Throw",
+          "frames": 33
+        },
+        {
+          "name": "Use_Item",
+          "frames": 39
+        }
+      ]
+    },
+    "MovementAdvanced": {
+      "file": "animations/Rig_Medium_MovementAdvanced.glb",
+      "clips": [
+        {
+          "name": "Crawling",
+          "frames": 26
+        },
+        {
+          "name": "Crouching",
+          "frames": 26
+        },
+        {
+          "name": "Dodge_Backward",
+          "frames": 10
+        },
+        {
+          "name": "Dodge_Forward",
+          "frames": 10
+        },
+        {
+          "name": "Dodge_Left",
+          "frames": 10
+        },
+        {
+          "name": "Dodge_Right",
+          "frames": 10
+        },
+        {
+          "name": "Running_HoldingBow",
+          "frames": 20
+        },
+        {
+          "name": "Running_HoldingRifle",
+          "frames": 20
+        },
+        {
+          "name": "Running_Strafe_Left",
+          "frames": 20
+        },
+        {
+          "name": "Running_Strafe_Right",
+          "frames": 20
+        },
+        {
+          "name": "Sneaking",
+          "frames": 52
+        },
+        {
+          "name": "Walking_Backwards",
+          "frames": 26
+        }
+      ]
+    },
+    "MovementBasic": {
+      "file": "animations/Rig_Medium_MovementBasic.glb",
+      "clips": [
+        {
+          "name": "Jump_Full_Long",
+          "frames": 57
+        },
+        {
+          "name": "Jump_Full_Short",
+          "frames": 29
+        },
+        {
+          "name": "Jump_Idle",
+          "frames": 26
+        },
+        {
+          "name": "Jump_Land",
+          "frames": 17
+        },
+        {
+          "name": "Jump_Start",
+          "frames": 15
+        },
+        {
+          "name": "Running_A",
+          "frames": 20
+        },
+        {
+          "name": "Running_B",
+          "frames": 20
+        },
+        {
+          "name": "Walking_A",
+          "frames": 26
+        },
+        {
+          "name": "Walking_B",
+          "frames": 26
+        },
+        {
+          "name": "Walking_C",
+          "frames": 39
+        }
+      ]
+    },
+    "Simulation": {
+      "file": "animations/Rig_Medium_Simulation.glb",
+      "clips": [
+        {
+          "name": "Cheering",
+          "frames": 41
+        },
+        {
+          "name": "Lie_Down",
+          "frames": 73
+        },
+        {
+          "name": "Lie_Idle",
+          "frames": 65
+        },
+        {
+          "name": "Lie_StandUp",
+          "frames": 57
+        },
+        {
+          "name": "Push_Ups",
+          "frames": 25
+        },
+        {
+          "name": "Sit_Chair_Down",
+          "frames": 20
+        },
+        {
+          "name": "Sit_Chair_Idle",
+          "frames": 87
+        },
+        {
+          "name": "Sit_Chair_StandUp",
+          "frames": 20
+        },
+        {
+          "name": "Sit_Floor_Down",
+          "frames": 25
+        },
+        {
+          "name": "Sit_Floor_Idle",
+          "frames": 97
+        },
+        {
+          "name": "Sit_Floor_StandUp",
+          "frames": 28
+        },
+        {
+          "name": "Sit_Ups",
+          "frames": 42
+        },
+        {
+          "name": "Waving",
+          "frames": 52
+        }
+      ]
+    },
+    "Special": {
+      "file": "animations/Rig_Medium_Special.glb",
+      "clips": [
+        {
+          "name": "EXPERIMENTAL_Medium_Transform",
+          "frames": 25
+        },
+        {
+          "name": "Skeletons_Awaken_Floor",
+          "frames": 56
+        },
+        {
+          "name": "Skeletons_Awaken_Floor_Long",
+          "frames": 93
+        },
+        {
+          "name": "Skeletons_Awaken_Standing",
+          "frames": 25
+        },
+        {
+          "name": "Skeletons_Death",
+          "frames": 49
+        },
+        {
+          "name": "Skeletons_Death_Pose",
+          "frames": 1
+        },
+        {
+          "name": "Skeletons_Death_Resurrect",
+          "frames": 65
+        },
+        {
+          "name": "Skeletons_Idle",
+          "frames": 103
+        },
+        {
+          "name": "Skeletons_Inactive_Floor_Pose",
+          "frames": 1
+        },
+        {
+          "name": "Skeletons_Inactive_Standing_Pose",
+          "frames": 1
+        },
+        {
+          "name": "Skeletons_Spawn_Ground",
+          "frames": 86
+        },
+        {
+          "name": "Skeletons_Taunt",
+          "frames": 25
+        },
+        {
+          "name": "Skeletons_Taunt_Longer",
+          "frames": 73
+        },
+        {
+          "name": "Skeletons_Walking",
+          "frames": 39
+        }
+      ]
+    },
+    "Tools": {
+      "file": "animations/Rig_Medium_Tools.glb",
+      "clips": [
+        {
+          "name": "Chop",
+          "frames": 105
+        },
+        {
+          "name": "Chopping",
+          "frames": 33
+        },
+        {
+          "name": "Dig",
+          "frames": 113
+        },
+        {
+          "name": "Digging",
+          "frames": 34
+        },
+        {
+          "name": "Fishing_Bite",
+          "frames": 54
+        },
+        {
+          "name": "Fishing_Cast",
+          "frames": 47
+        },
+        {
+          "name": "Fishing_Catch",
+          "frames": 78
+        },
+        {
+          "name": "Fishing_Idle",
+          "frames": 57
+        },
+        {
+          "name": "Fishing_Reeling",
+          "frames": 39
+        },
+        {
+          "name": "Fishing_Struggling",
+          "frames": 83
+        },
+        {
+          "name": "Fishing_Tug",
+          "frames": 46
+        },
+        {
+          "name": "Hammer",
+          "frames": 105
+        },
+        {
+          "name": "Hammering",
+          "frames": 65
+        },
+        {
+          "name": "Holding_A",
+          "frames": 25
+        },
+        {
+          "name": "Holding_B",
+          "frames": 25
+        },
+        {
+          "name": "Holding_C",
+          "frames": 25
+        },
+        {
+          "name": "Lockpick",
+          "frames": 73
+        },
+        {
+          "name": "Lockpicking",
+          "frames": 57
+        },
+        {
+          "name": "Pickaxe",
+          "frames": 145
+        },
+        {
+          "name": "Pickaxing",
+          "frames": 90
+        },
+        {
+          "name": "Saw",
+          "frames": 58
+        },
+        {
+          "name": "Sawing",
+          "frames": 17
+        },
+        {
+          "name": "Work_A",
+          "frames": 61
+        },
+        {
+          "name": "Work_B",
+          "frames": 75
+        },
+        {
+          "name": "Work_C",
+          "frames": 89
+        },
+        {
+          "name": "Working_A",
+          "frames": 37
+        },
+        {
+          "name": "Working_B",
+          "frames": 61
+        },
+        {
+          "name": "Working_C",
+          "frames": 49
+        }
+      ]
+    }
+  }
+}

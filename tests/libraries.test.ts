@@ -7,7 +7,7 @@ import { parseSpriteFramesTres, tempDir } from "./helpers.ts";
 
 describe("asset libraries", () => {
   test("discovers the default library plus libraries/<id>", () => {
-    expect(listLibraries()).toEqual(["characters", "buildings", "hd_creatures", "lpc_female", "lpc_male", "scenery", "village"]);
+    expect(listLibraries()).toEqual(["characters", "buildings", "hd_creatures", "kaykit", "kenney_mini", "lpc_female", "lpc_male", "scenery", "village"]);
     expect(() => openLibrary(undefined, "spaceships")).toThrow(/Unknown library "spaceships"/);
   });
 

@@ -177,7 +177,7 @@ export function listLibraries(root: string = defaultAssetRoot()): string[] {
   return [DEFAULT_LIBRARY, ...extra.filter((id) => id !== DEFAULT_LIBRARY)];
 }
 
-export type LibraryKind = "sprites" | "props";
+export type LibraryKind = "sprites" | "props" | "rig3d";
 
 /** Directory of a library id (the asset root itself for the default library). */
 export function libraryDir(root: string, library: string): string {
@@ -192,15 +192,15 @@ export function libraryDir(root: string, library: string): string {
 /** "props" libraries hold free-standing objects for compose_scene; "sprites" libraries hold layered sprite sheets. */
 export function libraryKind(root: string, library: string): LibraryKind {
   const manifest = readJson(join(libraryDir(root, library), "manifest.json")) as { kind?: string };
-  return manifest.kind === "props" ? "props" : "sprites";
+  return manifest.kind === "props" || manifest.kind === "rig3d" ? manifest.kind : "sprites";
 }
 
 /** Loads a sprite library by id from an asset root (default library when `library` is omitted). */
 export function openLibrary(root: string = defaultAssetRoot(), library: string = DEFAULT_LIBRARY): AssetLibrary {
   const dir = libraryDir(root, library);
-  if (libraryKind(root, library) === "props") {
-    throw new Error(`Library "${library}" is a props library: use list_scene_props / compose_scene`);
-  }
+  const kind = libraryKind(root, library);
+  if (kind === "props") throw new Error(`Library "${library}" is a props library: use list_scene_props / compose_scene`);
+  if (kind === "rig3d") throw new Error(`Library "${library}" is a 3D character library: use compose_character_3d`);
   return loadAssetLibrary(dir, library);
 }
 

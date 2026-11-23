@@ -1,0 +1,2009 @@
+{
+  "kind": "rig3d",
+  "rig": "kenney-mini",
+  "bones": [
+    "arm-left",
+    "arm-right",
+    "head",
+    "leg-left",
+    "leg-right",
+    "root",
+    "torso"
+  ],
+  "palette": {
+    "grid": [
+      16,
+      4
+    ]
+  },
+  "slots": [
+    {
+      "id": "body",
+      "required": true
+    },
+    {
+      "id": "head",
+      "required": true
+    },
+    {
+      "id": "right_hand",
+      "bone": "arm-right",
+      "attach": "tail"
+    },
+    {
+      "id": "left_hand",
+      "bone": "arm-left",
+      "attach": "tail"
+    }
+  ],
+  "defaults": {
+    "parts": {
+      "body": "male_a",
+      "head": "male_a"
+    },
+    "animations": [
+      "Movement"
+    ]
+  },
+  "parts": {
+    "body": {
+      "alien": {
+        "file": "characters/character-alien.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 21,
+            "share": 0.365,
+            "colour": "#8158cf"
+          },
+          {
+            "cell": 53,
+            "share": 0.287,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 63,
+            "share": 0.257,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 49,
+            "share": 0.091,
+            "colour": "#e7b96f"
+          }
+        ]
+      },
+      "female_a": {
+        "file": "characters/character-female-a.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 17,
+            "share": 0.435,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 21,
+            "share": 0.193,
+            "colour": "#8158cf"
+          },
+          {
+            "cell": 35,
+            "share": 0.096,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 37,
+            "share": 0.093,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 63,
+            "share": 0.08,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 53,
+            "share": 0.058,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.045,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "female_b": {
+        "file": "characters/character-female-b.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 21,
+            "share": 0.356,
+            "colour": "#8158cf"
+          },
+          {
+            "cell": 49,
+            "share": 0.251,
+            "colour": "#e7b96f"
+          },
+          {
+            "cell": 37,
+            "share": 0.151,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 55,
+            "share": 0.129,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 63,
+            "share": 0.111,
+            "colour": "#dddde9"
+          }
+        ]
+      },
+      "female_c": {
+        "file": "characters/character-female-c.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 33,
+            "share": 0.252,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 17,
+            "share": 0.242,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 63,
+            "share": 0.175,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 51,
+            "share": 0.162,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 37,
+            "share": 0.107,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 47,
+            "share": 0.06,
+            "colour": "#e76047"
+          }
+        ]
+      },
+      "female_d": {
+        "file": "characters/character-female-d.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 51,
+            "share": 0.593,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 55,
+            "share": 0.207,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 37,
+            "share": 0.115,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 63,
+            "share": 0.086,
+            "colour": "#dddde9"
+          }
+        ]
+      },
+      "female_e": {
+        "file": "characters/character-female-e.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 63,
+            "share": 0.423,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 55,
+            "share": 0.274,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 53,
+            "share": 0.158,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 17,
+            "share": 0.125,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 33,
+            "share": 0.021,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "female_f": {
+        "file": "characters/character-female-f.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 17,
+            "share": 0.241,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 55,
+            "share": 0.206,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 49,
+            "share": 0.175,
+            "colour": "#e7b96f"
+          },
+          {
+            "cell": 37,
+            "share": 0.11,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 21,
+            "share": 0.106,
+            "colour": "#8158cf"
+          },
+          {
+            "cell": 63,
+            "share": 0.091,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 51,
+            "share": 0.051,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 53,
+            "share": 0.018,
+            "colour": "#9492c1"
+          }
+        ]
+      },
+      "knight": {
+        "file": "characters/character-knight.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 53,
+            "share": 0.583,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 51,
+            "share": 0.216,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 33,
+            "share": 0.201,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "male_a": {
+        "file": "characters/character-male-a.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 41,
+            "share": 0.275,
+            "colour": "#3da679"
+          },
+          {
+            "cell": 17,
+            "share": 0.265,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 35,
+            "share": 0.185,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 49,
+            "share": 0.117,
+            "colour": "#e7b96f"
+          },
+          {
+            "cell": 63,
+            "share": 0.1,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 33,
+            "share": 0.056,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "male_b": {
+        "file": "characters/character-male-b.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 17,
+            "share": 0.293,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 47,
+            "share": 0.269,
+            "colour": "#e76047"
+          },
+          {
+            "cell": 37,
+            "share": 0.244,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 33,
+            "share": 0.191,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "male_c": {
+        "file": "characters/character-male-c.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 55,
+            "share": 0.511,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 17,
+            "share": 0.22,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 37,
+            "share": 0.111,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 51,
+            "share": 0.092,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 49,
+            "share": 0.066,
+            "colour": "#e7b96f"
+          }
+        ]
+      },
+      "male_d": {
+        "file": "characters/character-male-d.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 55,
+            "share": 0.781,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 37,
+            "share": 0.112,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 63,
+            "share": 0.093,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 47,
+            "share": 0.015,
+            "colour": "#e76047"
+          }
+        ]
+      },
+      "male_e": {
+        "file": "characters/character-male-e.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 63,
+            "share": 0.413,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 55,
+            "share": 0.251,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 49,
+            "share": 0.23,
+            "colour": "#e7b96f"
+          },
+          {
+            "cell": 51,
+            "share": 0.106,
+            "colour": "#66638b"
+          }
+        ]
+      },
+      "male_f": {
+        "file": "characters/character-male-f.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 37,
+            "share": 0.351,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 33,
+            "share": 0.317,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 41,
+            "share": 0.153,
+            "colour": "#3da679"
+          },
+          {
+            "cell": 51,
+            "share": 0.134,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 55,
+            "share": 0.045,
+            "colour": "#3e3e44"
+          }
+        ]
+      },
+      "male_g": {
+        "file": "characters/character-male-g.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 37,
+            "share": 0.36,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 33,
+            "share": 0.288,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 53,
+            "share": 0.258,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 51,
+            "share": 0.094,
+            "colour": "#66638b"
+          }
+        ]
+      },
+      "raider": {
+        "file": "characters/character-raider.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 35,
+            "share": 0.246,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 41,
+            "share": 0.239,
+            "colour": "#3da679"
+          },
+          {
+            "cell": 33,
+            "share": 0.232,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 17,
+            "share": 0.136,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 37,
+            "share": 0.107,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 53,
+            "share": 0.039,
+            "colour": "#9492c1"
+          }
+        ]
+      },
+      "robot": {
+        "file": "characters/character-robot.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 53,
+            "share": 0.711,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 49,
+            "share": 0.201,
+            "colour": "#e7b96f"
+          },
+          {
+            "cell": 51,
+            "share": 0.088,
+            "colour": "#66638b"
+          }
+        ]
+      },
+      "soldier": {
+        "file": "characters/character-soldier.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 41,
+            "share": 0.559,
+            "colour": "#3da679"
+          },
+          {
+            "cell": 33,
+            "share": 0.161,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 55,
+            "share": 0.106,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 37,
+            "share": 0.092,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 53,
+            "share": 0.081,
+            "colour": "#9492c1"
+          }
+        ]
+      },
+      "worker": {
+        "file": "characters/character-worker.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 17,
+            "share": 0.571,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 35,
+            "share": 0.107,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 49,
+            "share": 0.103,
+            "colour": "#e7b96f"
+          },
+          {
+            "cell": 63,
+            "share": 0.089,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 53,
+            "share": 0.078,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.05,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "zombie": {
+        "file": "characters/character-zombie.glb",
+        "objects": [
+          "body-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 41,
+            "share": 0.349,
+            "colour": "#3da679"
+          },
+          {
+            "cell": 51,
+            "share": 0.278,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 53,
+            "share": 0.274,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.083,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 35,
+            "share": 0.017,
+            "colour": "#995a41"
+          }
+        ]
+      }
+    },
+    "head": {
+      "alien": {
+        "file": "characters/character-alien.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 21,
+            "share": 0.747,
+            "colour": "#8158cf"
+          },
+          {
+            "cell": 55,
+            "share": 0.193,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 49,
+            "share": 0.039,
+            "colour": "#e7b96f"
+          },
+          {
+            "cell": 35,
+            "share": 0.022,
+            "colour": "#995a41"
+          }
+        ]
+      },
+      "female_a": {
+        "file": "characters/character-female-a.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 55,
+            "share": 0.584,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 35,
+            "share": 0.416,
+            "colour": "#995a41"
+          }
+        ]
+      },
+      "female_b": {
+        "file": "characters/character-female-b.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 33,
+            "share": 0.535,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 37,
+            "share": 0.365,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 55,
+            "share": 0.059,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 49,
+            "share": 0.041,
+            "colour": "#e7b96f"
+          }
+        ]
+      },
+      "female_c": {
+        "file": "characters/character-female-c.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 51,
+            "share": 0.494,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 33,
+            "share": 0.397,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 55,
+            "share": 0.064,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 47,
+            "share": 0.045,
+            "colour": "#e76047"
+          }
+        ]
+      },
+      "female_d": {
+        "file": "characters/character-female-d.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 33,
+            "share": 0.478,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 37,
+            "share": 0.385,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 63,
+            "share": 0.075,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 55,
+            "share": 0.062,
+            "colour": "#3e3e44"
+          }
+        ]
+      },
+      "female_e": {
+        "file": "characters/character-female-e.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 55,
+            "share": 0.615,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 37,
+            "share": 0.385,
+            "colour": "#dda079"
+          }
+        ]
+      },
+      "female_f": {
+        "file": "characters/character-female-f.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 37,
+            "share": 0.431,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 35,
+            "share": 0.389,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 33,
+            "share": 0.097,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 55,
+            "share": 0.069,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 21,
+            "share": 0.014,
+            "colour": "#8158cf"
+          }
+        ]
+      },
+      "knight": {
+        "file": "characters/character-knight.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 53,
+            "share": 0.618,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 17,
+            "share": 0.351,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 55,
+            "share": 0.031,
+            "colour": "#3e3e44"
+          }
+        ]
+      },
+      "male_a": {
+        "file": "characters/character-male-a.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 35,
+            "share": 0.454,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 55,
+            "share": 0.355,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 53,
+            "share": 0.125,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 63,
+            "share": 0.066,
+            "colour": "#dddde9"
+          }
+        ]
+      },
+      "male_b": {
+        "file": "characters/character-male-b.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 37,
+            "share": 0.525,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 33,
+            "share": 0.331,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 55,
+            "share": 0.085,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 35,
+            "share": 0.059,
+            "colour": "#995a41"
+          }
+        ]
+      },
+      "male_c": {
+        "file": "characters/character-male-c.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 37,
+            "share": 0.42,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 33,
+            "share": 0.329,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 55,
+            "share": 0.163,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 17,
+            "share": 0.054,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 49,
+            "share": 0.034,
+            "colour": "#e7b96f"
+          }
+        ]
+      },
+      "male_d": {
+        "file": "characters/character-male-d.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 37,
+            "share": 0.561,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 33,
+            "share": 0.348,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 55,
+            "share": 0.091,
+            "colour": "#3e3e44"
+          }
+        ]
+      },
+      "male_e": {
+        "file": "characters/character-male-e.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 37,
+            "share": 0.431,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 35,
+            "share": 0.319,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 53,
+            "share": 0.118,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 55,
+            "share": 0.069,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 63,
+            "share": 0.063,
+            "colour": "#dddde9"
+          }
+        ]
+      },
+      "male_f": {
+        "file": "characters/character-male-f.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 33,
+            "share": 0.582,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 55,
+            "share": 0.418,
+            "colour": "#3e3e44"
+          }
+        ]
+      },
+      "male_g": {
+        "file": "characters/character-male-g.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 51,
+            "share": 0.478,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 37,
+            "share": 0.362,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 55,
+            "share": 0.122,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 53,
+            "share": 0.038,
+            "colour": "#9492c1"
+          }
+        ]
+      },
+      "raider": {
+        "file": "characters/character-raider.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 55,
+            "share": 0.613,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 37,
+            "share": 0.388,
+            "colour": "#dda079"
+          }
+        ]
+      },
+      "robot": {
+        "file": "characters/character-robot.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 49,
+            "share": 0.527,
+            "colour": "#e7b96f"
+          },
+          {
+            "cell": 53,
+            "share": 0.409,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 51,
+            "share": 0.043,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 55,
+            "share": 0.022,
+            "colour": "#3e3e44"
+          }
+        ]
+      },
+      "soldier": {
+        "file": "characters/character-soldier.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 41,
+            "share": 0.509,
+            "colour": "#3da679"
+          },
+          {
+            "cell": 37,
+            "share": 0.19,
+            "colour": "#dda079"
+          },
+          {
+            "cell": 33,
+            "share": 0.17,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 35,
+            "share": 0.087,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 55,
+            "share": 0.045,
+            "colour": "#3e3e44"
+          }
+        ]
+      },
+      "worker": {
+        "file": "characters/character-worker.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 35,
+            "share": 0.375,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 49,
+            "share": 0.32,
+            "colour": "#e7b96f"
+          },
+          {
+            "cell": 55,
+            "share": 0.227,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 48,
+            "share": 0.079,
+            "colour": "#e6b96e"
+          }
+        ]
+      },
+      "zombie": {
+        "file": "characters/character-zombie.glb",
+        "objects": [
+          "head-mesh"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 41,
+            "share": 0.561,
+            "colour": "#3da679"
+          },
+          {
+            "cell": 55,
+            "share": 0.385,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 49,
+            "share": 0.036,
+            "colour": "#e7b96f"
+          },
+          {
+            "cell": 37,
+            "share": 0.018,
+            "colour": "#dda079"
+          }
+        ]
+      }
+    },
+    "right_hand": {
+      "aid_cane_blind": {
+        "file": "props/aid-cane-blind.glb",
+        "objects": [
+          "aid-cane-blind"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 63,
+            "share": 0.563,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 51,
+            "share": 0.438,
+            "colour": "#66638b"
+          }
+        ]
+      },
+      "aid_cane_low_vision": {
+        "file": "props/aid-cane-low-vision.glb",
+        "objects": [
+          "aid-cane-low-vision"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 51,
+            "share": 0.438,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 63,
+            "share": 0.438,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 47,
+            "share": 0.125,
+            "colour": "#e76047"
+          }
+        ]
+      },
+      "aid_cane": {
+        "file": "props/aid-cane.glb",
+        "objects": [
+          "aid-cane"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 33,
+            "share": 1,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "aid_crutch": {
+        "file": "props/aid-crutch.glb",
+        "objects": [
+          "Group",
+          "aid-crutch"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 17,
+            "share": 0.727,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 53,
+            "share": 0.248,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 63,
+            "share": 0.026,
+            "colour": "#dddde9"
+          }
+        ]
+      },
+      "item_luggage_upright": {
+        "file": "props/item-luggage-upright.glb",
+        "objects": [
+          "item-luggage-upright"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 17,
+            "share": 0.313,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 53,
+            "share": 0.25,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 55,
+            "share": 0.25,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 51,
+            "share": 0.188,
+            "colour": "#66638b"
+          }
+        ]
+      },
+      "item_luggage": {
+        "file": "props/item-luggage.glb",
+        "objects": [
+          "item-luggage"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 35,
+            "share": 0.4,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 33,
+            "share": 0.35,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 53,
+            "share": 0.25,
+            "colour": "#9492c1"
+          }
+        ]
+      },
+      "shield_rectangle": {
+        "file": "props/shield-rectangle.glb",
+        "objects": [
+          "shield-rectangle"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 53,
+            "share": 0.851,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.149,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "shield_round": {
+        "file": "props/shield-round.glb",
+        "objects": [
+          "shield-round"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 51,
+            "share": 0.363,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 53,
+            "share": 0.363,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.275,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "weapon_arrow": {
+        "file": "props/weapon-arrow.glb",
+        "objects": [
+          "weapon-arrow"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 53,
+            "share": 0.793,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.207,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "weapon_bow": {
+        "file": "props/weapon-bow.glb",
+        "objects": [
+          "weapon-bow"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 33,
+            "share": 0.55,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 53,
+            "share": 0.35,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 37,
+            "share": 0.1,
+            "colour": "#dda079"
+          }
+        ]
+      },
+      "weapon_shooter": {
+        "file": "props/weapon-shooter.glb",
+        "objects": [
+          "weapon-shooter"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 51,
+            "share": 0.706,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 55,
+            "share": 0.162,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 33,
+            "share": 0.132,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "weapon_spear": {
+        "file": "props/weapon-spear.glb",
+        "objects": [
+          "weapon-spear"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 53,
+            "share": 0.793,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.207,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "weapon_sword": {
+        "file": "props/weapon-sword.glb",
+        "objects": [
+          "weapon-sword"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 33,
+            "share": 0.475,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 53,
+            "share": 0.275,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 51,
+            "share": 0.25,
+            "colour": "#66638b"
+          }
+        ]
+      }
+    },
+    "left_hand": {
+      "aid_cane_blind": {
+        "file": "props/aid-cane-blind.glb",
+        "objects": [
+          "aid-cane-blind"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 63,
+            "share": 0.563,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 51,
+            "share": 0.438,
+            "colour": "#66638b"
+          }
+        ]
+      },
+      "aid_cane_low_vision": {
+        "file": "props/aid-cane-low-vision.glb",
+        "objects": [
+          "aid-cane-low-vision"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 51,
+            "share": 0.438,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 63,
+            "share": 0.438,
+            "colour": "#dddde9"
+          },
+          {
+            "cell": 47,
+            "share": 0.125,
+            "colour": "#e76047"
+          }
+        ]
+      },
+      "aid_cane": {
+        "file": "props/aid-cane.glb",
+        "objects": [
+          "aid-cane"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 33,
+            "share": 1,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "aid_crutch": {
+        "file": "props/aid-crutch.glb",
+        "objects": [
+          "Group",
+          "aid-crutch"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 17,
+            "share": 0.727,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 53,
+            "share": 0.248,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 63,
+            "share": 0.026,
+            "colour": "#dddde9"
+          }
+        ]
+      },
+      "item_luggage_upright": {
+        "file": "props/item-luggage-upright.glb",
+        "objects": [
+          "item-luggage-upright"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 17,
+            "share": 0.313,
+            "colour": "#5f74ca"
+          },
+          {
+            "cell": 53,
+            "share": 0.25,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 55,
+            "share": 0.25,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 51,
+            "share": 0.188,
+            "colour": "#66638b"
+          }
+        ]
+      },
+      "item_luggage": {
+        "file": "props/item-luggage.glb",
+        "objects": [
+          "item-luggage"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 35,
+            "share": 0.4,
+            "colour": "#995a41"
+          },
+          {
+            "cell": 33,
+            "share": 0.35,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 53,
+            "share": 0.25,
+            "colour": "#9492c1"
+          }
+        ]
+      },
+      "shield_rectangle": {
+        "file": "props/shield-rectangle.glb",
+        "objects": [
+          "shield-rectangle"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 53,
+            "share": 0.851,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.149,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "shield_round": {
+        "file": "props/shield-round.glb",
+        "objects": [
+          "shield-round"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 51,
+            "share": 0.363,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 53,
+            "share": 0.363,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.275,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "weapon_arrow": {
+        "file": "props/weapon-arrow.glb",
+        "objects": [
+          "weapon-arrow"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 53,
+            "share": 0.793,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.207,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "weapon_bow": {
+        "file": "props/weapon-bow.glb",
+        "objects": [
+          "weapon-bow"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 33,
+            "share": 0.55,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 53,
+            "share": 0.35,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 37,
+            "share": 0.1,
+            "colour": "#dda079"
+          }
+        ]
+      },
+      "weapon_shooter": {
+        "file": "props/weapon-shooter.glb",
+        "objects": [
+          "weapon-shooter"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 51,
+            "share": 0.706,
+            "colour": "#66638b"
+          },
+          {
+            "cell": 55,
+            "share": 0.162,
+            "colour": "#3e3e44"
+          },
+          {
+            "cell": 33,
+            "share": 0.132,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "weapon_spear": {
+        "file": "props/weapon-spear.glb",
+        "objects": [
+          "weapon-spear"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 53,
+            "share": 0.793,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 33,
+            "share": 0.207,
+            "colour": "#d07b57"
+          }
+        ]
+      },
+      "weapon_sword": {
+        "file": "props/weapon-sword.glb",
+        "objects": [
+          "weapon-sword"
+        ],
+        "texture": "textures/colormap.png",
+        "cells": [
+          {
+            "cell": 33,
+            "share": 0.475,
+            "colour": "#d07b57"
+          },
+          {
+            "cell": 53,
+            "share": 0.275,
+            "colour": "#9492c1"
+          },
+          {
+            "cell": 51,
+            "share": 0.25,
+            "colour": "#66638b"
+          }
+        ]
+      }
+    }
+  },
+  "animationSets": {
+    "Movement": {
+      "file": "characters/character-alien.glb",
+      "clips": [
+        {
+          "name": "crouch",
+          "frames": 5
+        },
+        {
+          "name": "fall",
+          "frames": 9
+        },
+        {
+          "name": "idle",
+          "frames": 33
+        },
+        {
+          "name": "jump",
+          "frames": 13
+        },
+        {
+          "name": "sprint",
+          "frames": 13
+        },
+        {
+          "name": "static",
+          "frames": 3
+        },
+        {
+          "name": "walk",
+          "frames": 17
+        }
+      ]
+    },
+    "Combat": {
+      "file": "characters/character-alien.glb",
+      "clips": [
+        {
+          "name": "attack-kick-left",
+          "frames": 13
+        },
+        {
+          "name": "attack-kick-right",
+          "frames": 13
+        },
+        {
+          "name": "attack-melee-left",
+          "frames": 11
+        },
+        {
+          "name": "attack-melee-right",
+          "frames": 11
+        },
+        {
+          "name": "die",
+          "frames": 9
+        },
+        {
+          "name": "holding-both",
+          "frames": 5
+        },
+        {
+          "name": "holding-both-shoot",
+          "frames": 5
+        },
+        {
+          "name": "holding-left",
+          "frames": 5
+        },
+        {
+          "name": "holding-left-shoot",
+          "frames": 5
+        },
+        {
+          "name": "holding-right",
+          "frames": 5
+        },
+        {
+          "name": "holding-right-shoot",
+          "frames": 5
+        }
+      ]
+    },
+    "Interaction": {
+      "file": "characters/character-alien.glb",
+      "clips": [
+        {
+          "name": "drive",
+          "frames": 5
+        },
+        {
+          "name": "emote-no",
+          "frames": 17
+        },
+        {
+          "name": "emote-yes",
+          "frames": 17
+        },
+        {
+          "name": "interact-left",
+          "frames": 17
+        },
+        {
+          "name": "interact-right",
+          "frames": 17
+        },
+        {
+          "name": "pick-up",
+          "frames": 9
+        },
+        {
+          "name": "sit",
+          "frames": 5
+        }
+      ]
+    },
+    "Wheelchair": {
+      "file": "characters/character-alien.glb",
+      "clips": [
+        {
+          "name": "wheelchair-look-left",
+          "frames": 9
+        },
+        {
+          "name": "wheelchair-look-right",
+          "frames": 9
+        },
+        {
+          "name": "wheelchair-move-back",
+          "frames": 13
+        },
+        {
+          "name": "wheelchair-move-forward",
+          "frames": 13
+        },
+        {
+          "name": "wheelchair-move-left",
+          "frames": 13
+        },
+        {
+          "name": "wheelchair-move-right",
+          "frames": 13
+        },
+        {
+          "name": "wheelchair-sit",
+          "frames": 5
+        }
+      ]
+    }
+  }
+}

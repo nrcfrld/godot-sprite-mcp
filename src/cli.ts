@@ -1,5 +1,7 @@
 #!/usr/bin/env bun
 import { parseArgs } from "node:util";
+import { blenderExecutable } from "../scripts/buildings/builder.ts";
+import { composeCharacter3d, listCharacterParts, openRigLibrary, type Character3dInput } from "./character3d.ts";
 import { defaultAssetRoot, listLibraries, openLibrary, readJson } from "./config.ts";
 import { composeScene, listSceneProps, openPropsLibrary, SceneInputSchema } from "./scene.ts";
 import { startStdioServer } from "./server.ts";
@@ -13,6 +15,8 @@ Commands:
   compose --name <n> --out <dir> [--part layer=id ...] [--palette layer[.channel]=id ...] [--normal-map]
   list-props                  Print props, dimensions and palettes (default library: village)
   compose-scene --in <json>   Compose a scene from a JSON spec (optional --out overrides outputDir)
+  list-3d [--library kaykit]  Print 3D character slots, parts, palette cells and animation sets
+  compose-3d --in <json>      Compose a rigged, animated 3D character GLB (needs Blender; --library, --out)
   normalize --in <png> --out <png> --width <w> --height <h> --palette <id> [--alpha <threshold>]
   normal-map --in <png> --out <png> [--width <frameW> --height <frameH>] [--strength <n>] [--bevel <px>]
 
@@ -96,6 +100,15 @@ async function main(argv: string[]) {
         ...(values.out === undefined ? {} : { outputDir: values.out }),
       });
       print(composeScene(openPropsLibrary(root, values.library), spec));
+      return;
+    }
+    case "list-3d":
+      print(listCharacterParts(openRigLibrary(root, values.library ?? "kaykit")));
+      return;
+    case "compose-3d": {
+      if (!values.in) throw new Error("compose-3d requires --in");
+      const spec = { ...readJsonObject(values.in), ...(values.out === undefined ? {} : { outputDir: values.out }) };
+      print(await composeCharacter3d(openRigLibrary(root, values.library ?? "kaykit"), spec as Character3dInput, { blender: blenderExecutable() }));
       return;
     }
     case "normalize":

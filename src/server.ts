@@ -7,6 +7,7 @@ import { buildBuilding, BuildingError, BuildingInput } from "../scripts/building
 import { ObliqueInput, renderObliqueAsset } from "../scripts/oblique/oblique.ts";
 import { defaultAssetRoot, DEFAULT_LIBRARY, libraryKind, listLibraries, openLibrary } from "./config.ts";
 import { MAX_IMAGE_SIDE } from "./image.ts";
+import { openRigLibrary } from "./character3d.ts";
 import { checkOutputDir, checkOutputPng } from "./paths.ts";
 import { composeScene, DEFAULT_PROPS_LIBRARY, listSceneProps, openPropsLibrary, SceneInputSchema } from "./scene.ts";
 import { composeCharacterSprite, listSpriteParts, normalizePixelArt, normalMapFile } from "./sprite.ts";
@@ -254,7 +255,9 @@ export function createServer(assetRoot: string = defaultAssetRoot()): McpServer 
 export async function startStdioServer(assetRoot: string = defaultAssetRoot()): Promise<void> {
   // Validate up front so misconfiguration shows up in the client's server log.
   for (const id of listLibraries(assetRoot)) {
-    if (libraryKind(assetRoot, id) === "props") openPropsLibrary(assetRoot, id);
+    const kind = libraryKind(assetRoot, id);
+    if (kind === "props") openPropsLibrary(assetRoot, id);
+    else if (kind === "rig3d") openRigLibrary(assetRoot, id);
     else openLibrary(assetRoot, id);
   }
   const server = createServer(assetRoot);

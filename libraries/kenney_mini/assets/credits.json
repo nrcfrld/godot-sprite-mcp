@@ -1,0 +1,15 @@
+{
+  "default": {
+    "title": "Mini Characters",
+    "authors": [
+      "Kenney (kenney.nl)"
+    ],
+    "licenses": [
+      "CC0"
+    ],
+    "urls": [
+      "https://kenney.nl/assets/mini-characters"
+    ],
+    "changes": "parts recombined on the shared rig and recoloured by palette tinting by godot-sprite-mcp"
+  }
+}

@@ -15,6 +15,8 @@
     "generate:building": "bun scripts/buildings/generate.ts",
     "generate:buildings": "bun scripts/buildings/batch.ts",
     "generate:village": "bun scripts/buildings/village.ts",
+    "import:kaykit": "bun scripts/packs/kaykit.ts",
+    "import:kenney3d": "bun scripts/packs/kenney3d.ts",
     "readiness": "bun scripts/readiness.ts",
     "examples": "bun scripts/examples.ts",
     "test": "bun test",

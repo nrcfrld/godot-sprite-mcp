@@ -1,0 +1,500 @@
+[gd_resource type="SpriteFrames" load_steps=68 format=3]
+
+[ext_resource type="Texture2D" path="knight3d_sheet.png" id="1_sheet"]
+[ext_resource type="Texture2D" path="knight3d_sheet_normal.png" id="2_normal"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_sheet"]
+diffuse_texture = ExtResource("1_sheet")
+normal_texture = ExtResource("2_normal")
+texture_filter = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(672, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(0, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f9"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(96, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f10"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(192, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f11"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(288, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f12"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(384, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f13"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(480, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f14"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(576, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f15"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(672, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f16"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(0, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f17"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(96, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f18"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(192, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f19"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(288, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f20"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(384, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f21"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(480, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f22"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(576, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f23"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(672, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f24"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(0, 288, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f25"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(96, 288, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f26"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(192, 288, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f27"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(288, 288, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f28"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(384, 288, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f29"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(480, 288, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f30"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(576, 288, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f31"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(672, 288, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f32"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(0, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f33"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(96, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f34"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(192, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f35"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(288, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f36"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(384, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f37"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(480, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f38"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(576, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f39"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(672, 384, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f40"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(0, 480, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f41"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(96, 480, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f42"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(192, 480, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f43"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(288, 480, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f44"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(384, 480, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f45"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(480, 480, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f46"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(576, 480, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f47"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(672, 480, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f48"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(0, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f49"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(96, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f50"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(192, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f51"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(288, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f52"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(384, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f53"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(480, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f54"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(576, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f55"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(672, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f56"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(0, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f57"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(96, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f58"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(192, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f59"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(288, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f60"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(384, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f61"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(480, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f62"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(576, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f63"]
+atlas = SubResource("CanvasTexture_sheet")
+region = Rect2(672, 672, 96, 96)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7")
+}],
+"loop": true,
+"name": &"walking_a_s",
+"speed": 7.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f9")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f15")
+}],
+"loop": true,
+"name": &"walking_a_sw",
+"speed": 7.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f19")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f23")
+}],
+"loop": true,
+"name": &"walking_a_w",
+"speed": 7.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f28")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f29")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f31")
+}],
+"loop": true,
+"name": &"walking_a_nw",
+"speed": 7.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f33")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f39")
+}],
+"loop": true,
+"name": &"walking_a_n",
+"speed": 7.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f46")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f47")
+}],
+"loop": true,
+"name": &"walking_a_ne",
+"speed": 7.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f49")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f55")
+}],
+"loop": true,
+"name": &"walking_a_e",
+"speed": 7.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f58")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f59")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f63")
+}],
+"loop": true,
+"name": &"walking_a_se",
+"speed": 7.5
+}]

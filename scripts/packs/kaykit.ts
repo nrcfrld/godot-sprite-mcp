@@ -18,7 +18,7 @@ import { parseArgs } from "node:util";
 import { blenderExecutable } from "../buildings/builder.ts";
 import { CACHE, ROOT, writeJson } from "./common.ts";
 import { downloadItch } from "./itch.ts";
-import { cellSummary, copyAll, inspectRigFiles, snake, type InspectedMesh } from "./rig3d.ts";
+import { cellSummary, copyAll, headRoles, inspectRigFiles, partRoles, snake, type InspectedMesh } from "./rig3d.ts";
 
 const LIB = join(ROOT, "libraries", "kaykit");
 const GRID = { cols: 8, rows: 4 };
@@ -48,6 +48,14 @@ const SLOTS = [
   { id: "right_hand", bone: "handslot.r" },
   { id: "left_hand", bone: "handslot.l" },
 ];
+
+/**
+ * Hair/skin cells where the head landmarks guess wrong, checked by rendering every head with
+ * test colours (null: no recolourable hair or skin).
+ */
+const ROLE_OVERRIDES: Record<string, { hair: number[]; skin: number[] } | null> = {
+  rogue_hooded: { hair: [], skin: [0] }, // the hood covers hair and ears
+};
 
 async function packDir(pack: keyof typeof PACKS): Promise<string> {
   const { page, upload, dir } = PACKS[pack];
@@ -104,14 +112,16 @@ async function main() {
       const slot = SLOT_OF[m.name.split("_").pop()!] ?? "accessory";
       bySlot.set(slot, [...(bySlot.get(slot) ?? []), m]);
     }
+    const headMeshes = bySlot.get("head") ?? [];
+    const headTexture = textureFor(headMeshes.find((m) => m.image)?.image ?? null);
+    const bodyCells = new Set(r.meshes.filter((m) => !headMeshes.includes(m)).flatMap((m) => m.cells.filter(([, s]) => s >= 0.01).map(([c]) => c)));
+    const roles = Object.hasOwn(ROLE_OVERRIDES, id) ? ROLE_OVERRIDES[id]! : headRoles(headMeshes, headTexture ? cellsOf.palette(headTexture) : null, bodyCells);
     for (const [slot, meshes] of bySlot) {
       const texture = textureFor(meshes.find((m) => m.image)?.image ?? null);
-      parts[slot]![id] = {
-        file: `characters/${file}`,
-        objects: meshes.map((m) => m.name),
-        texture,
-        cells: cellsOf(meshes, texture),
-      };
+      const cells = cellsOf(meshes, texture);
+      // Hair colour belongs to the head; skin shows on every part (hands, necks, bare legs).
+      const own = roles && (slot === "head" ? roles : { hair: [], skin: roles.skin });
+      parts[slot]![id] = { file: `characters/${file}`, objects: meshes.map((m) => m.name), texture, cells, roles: partRoles(own, cells) };
     }
   }
   for (const file of props) {
@@ -139,6 +149,8 @@ async function main() {
     bones: report(characters[0]!).armatures[0]!.bones.slice().sort(),
     palette: { grid: [GRID.cols, GRID.rows] },
     slots: SLOTS,
+    // Procedural headwear (hats, bandana, flower...) fitted to the head and held by its bone.
+    procedural: { slot: "headwear", bone: "head", fit: "head" },
     defaults: {
       parts: { body: "knight", arms: "knight", legs: "knight", head: "knight" },
       animations: ["General", "MovementBasic"],

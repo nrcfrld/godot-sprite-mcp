@@ -1,11 +1,20 @@
 /** Shared helpers for importers of rigged 3D character packs ("rig3d" libraries). */
 import { copyFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { readPng, toHex } from "../../src/image.ts";
+import { parseHex, readPng, toHex } from "../../src/image.ts";
+import { luma } from "../../src/palette.ts";
 import { CACHE, ROOT } from "./common.ts";
 
 export interface Grid { cols: number; rows: number }
-export interface InspectedMesh { name: string; skinned: boolean; parentBone: string | null; image: string | null; cells: [number, number][] }
+export interface InspectedMesh {
+  name: string;
+  skinned: boolean;
+  parentBone: string | null;
+  image: string | null;
+  cells: [number, number][];
+  /** Palette cell at the crown ("top") and cells on the face ("front", largest area first). */
+  landmarks: { top: number | null; front: number[]; sides: number[] };
+}
 export interface Inspected {
   file: string;
   armatures: { name: string; bones: string[] }[];
@@ -50,12 +59,49 @@ export function cellColours(texture: string, grid: Grid): string[] {
 /** Palette cells a group of meshes uses (share >= 1%), largest first, with their mean colours. */
 export function cellSummary(assets: string, grid: Grid) {
   const colours = new Map<string, string[]>();
-  return (meshes: InspectedMesh[], texture: string | null) => {
-    if (!texture) return [];
+  const palette = (texture: string) => {
     if (!colours.has(texture)) colours.set(texture, cellColours(join(assets, texture), grid));
+    return colours.get(texture)!;
+  };
+  const summary = (meshes: InspectedMesh[], texture: string | null) => {
+    if (!texture) return [];
+    palette(texture);
     const total = new Map<number, number>();
     for (const m of meshes) for (const [cell, share] of m.cells) total.set(cell, (total.get(cell) ?? 0) + share / meshes.length);
     return [...total].filter(([, s]) => s >= 0.01).sort((a, b) => b[1] - a[1] || a[0] - b[0])
       .map(([cell, share]) => ({ cell, share: Math.round(share * 1000) / 1000, colour: colours.get(texture)![cell]! }));
   };
+  return Object.assign(summary, { palette });
+}
+
+/**
+ * Colour roles of a character, read from its head. Skin is the head colour that also shows on
+ * the rest of the same character (hands, neck), preferring the ears, then the face; eyes and mouths
+ * (near-black) never count. Hair is the crown cell unless that is skin (bald heads, skulls).
+ * Other parts share the character's texture, so their skin is the same cell where they use it.
+ */
+export function headRoles(head: InspectedMesh[], colours: string[] | null, bodyCells: Set<number>): { hair: number[]; skin: number[] } | null {
+  const main = head.slice().sort((a, b) => b.cells.length - a.cells.length || a.name.localeCompare(b.name))
+    .find((m) => m.landmarks.front.length > 0);
+  if (!main || !colours) return null;
+  const lit = (cell: number) => { const [r, g, b] = parseHex(colours[cell]!); return luma(r, g, b) >= 80; };
+  const headCells = main.cells.filter(([, share]) => share >= 0.01).map(([cell]) => cell); // largest first
+  const shared = headCells.filter((c) => lit(c) && bodyCells.has(c));
+  const onFace = main.landmarks.front.filter(lit);
+  const onEars = main.landmarks.sides.filter(lit);
+  const skin = onEars.find((c) => shared.includes(c)) ?? onFace.find((c) => shared.includes(c)) ?? shared[0] ?? onFace[0] ?? main.landmarks.front[0]!;
+  const top = main.landmarks.top;
+  return { hair: top !== null && top !== skin ? [top] : [], skin: [skin] };
+}
+
+/** The roles a part actually has: role cells it uses (share >= 1%). */
+export function partRoles(roles: { hair: number[]; skin: number[] } | null, cells: { cell: number }[]) {
+  if (!roles) return undefined;
+  const used = new Set(cells.map((c) => c.cell));
+  const out: Record<string, number[]> = {};
+  for (const [role, list] of Object.entries(roles)) {
+    const mine = list.filter((c) => used.has(c));
+    if (mine.length) out[role] = mine;
+  }
+  return Object.keys(out).length ? out : undefined;
 }

@@ -26,6 +26,9 @@
       "required": true
     },
     {
+      "id": "headwear"
+    },
+    {
       "id": "right_hand",
       "bone": "arm-right",
       "attach": "tail"
@@ -36,6 +39,11 @@
       "attach": "tail"
     }
   ],
+  "procedural": {
+    "slot": "headwear",
+    "bone": "head",
+    "fit": "head"
+  },
   "defaults": {
     "parts": {
       "body": "male_a",
@@ -74,7 +82,12 @@
             "share": 0.091,
             "colour": "#e7b96f"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            21
+          ]
+        }
       },
       "female_a": {
         "file": "characters/character-female-a.glb",
@@ -118,7 +131,12 @@
             "share": 0.045,
             "colour": "#d07b57"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            35
+          ]
+        }
       },
       "female_b": {
         "file": "characters/character-female-b.glb",
@@ -152,7 +170,12 @@
             "share": 0.111,
             "colour": "#dddde9"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "female_c": {
         "file": "characters/character-female-c.glb",
@@ -191,7 +214,12 @@
             "share": 0.06,
             "colour": "#e76047"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            33
+          ]
+        }
       },
       "female_d": {
         "file": "characters/character-female-d.glb",
@@ -220,7 +248,12 @@
             "share": 0.086,
             "colour": "#dddde9"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "female_e": {
         "file": "characters/character-female-e.glb",
@@ -303,7 +336,12 @@
             "share": 0.018,
             "colour": "#9492c1"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "knight": {
         "file": "characters/character-knight.glb",
@@ -366,7 +404,12 @@
             "share": 0.056,
             "colour": "#d07b57"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            35
+          ]
+        }
       },
       "male_b": {
         "file": "characters/character-male-b.glb",
@@ -395,7 +438,12 @@
             "share": 0.191,
             "colour": "#d07b57"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "male_c": {
         "file": "characters/character-male-c.glb",
@@ -429,7 +477,12 @@
             "share": 0.066,
             "colour": "#e7b96f"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "male_d": {
         "file": "characters/character-male-d.glb",
@@ -458,7 +511,12 @@
             "share": 0.015,
             "colour": "#e76047"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "male_e": {
         "file": "characters/character-male-e.glb",
@@ -487,7 +545,12 @@
             "share": 0.106,
             "colour": "#66638b"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            63
+          ]
+        }
       },
       "male_f": {
         "file": "characters/character-male-f.glb",
@@ -521,7 +584,12 @@
             "share": 0.045,
             "colour": "#3e3e44"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            33
+          ]
+        }
       },
       "male_g": {
         "file": "characters/character-male-g.glb",
@@ -550,7 +618,12 @@
             "share": 0.094,
             "colour": "#66638b"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "raider": {
         "file": "characters/character-raider.glb",
@@ -589,7 +662,12 @@
             "share": 0.039,
             "colour": "#9492c1"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "robot": {
         "file": "characters/character-robot.glb",
@@ -647,7 +725,12 @@
             "share": 0.081,
             "colour": "#9492c1"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "worker": {
         "file": "characters/character-worker.glb",
@@ -686,7 +769,12 @@
             "share": 0.05,
             "colour": "#d07b57"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            35
+          ]
+        }
       },
       "zombie": {
         "file": "characters/character-zombie.glb",
@@ -720,7 +808,12 @@
             "share": 0.017,
             "colour": "#995a41"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            41
+          ]
+        }
       }
     },
     "head": {
@@ -751,7 +844,15 @@
             "share": 0.022,
             "colour": "#995a41"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            55
+          ],
+          "skin": [
+            21
+          ]
+        }
       },
       "female_a": {
         "file": "characters/character-female-a.glb",
@@ -770,7 +871,15 @@
             "share": 0.416,
             "colour": "#995a41"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            55
+          ],
+          "skin": [
+            35
+          ]
+        }
       },
       "female_b": {
         "file": "characters/character-female-b.glb",
@@ -799,7 +908,15 @@
             "share": 0.041,
             "colour": "#e7b96f"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            33
+          ],
+          "skin": [
+            37
+          ]
+        }
       },
       "female_c": {
         "file": "characters/character-female-c.glb",
@@ -828,7 +945,15 @@
             "share": 0.045,
             "colour": "#e76047"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            51
+          ],
+          "skin": [
+            33
+          ]
+        }
       },
       "female_d": {
         "file": "characters/character-female-d.glb",
@@ -857,7 +982,15 @@
             "share": 0.062,
             "colour": "#3e3e44"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            33
+          ],
+          "skin": [
+            37
+          ]
+        }
       },
       "female_e": {
         "file": "characters/character-female-e.glb",
@@ -876,7 +1009,15 @@
             "share": 0.385,
             "colour": "#dda079"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            55
+          ],
+          "skin": [
+            37
+          ]
+        }
       },
       "female_f": {
         "file": "characters/character-female-f.glb",
@@ -910,7 +1051,15 @@
             "share": 0.014,
             "colour": "#8158cf"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            35
+          ],
+          "skin": [
+            37
+          ]
+        }
       },
       "knight": {
         "file": "characters/character-knight.glb",
@@ -963,7 +1112,15 @@
             "share": 0.066,
             "colour": "#dddde9"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            55
+          ],
+          "skin": [
+            35
+          ]
+        }
       },
       "male_b": {
         "file": "characters/character-male-b.glb",
@@ -992,7 +1149,12 @@
             "share": 0.059,
             "colour": "#995a41"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "male_c": {
         "file": "characters/character-male-c.glb",
@@ -1026,7 +1188,12 @@
             "share": 0.034,
             "colour": "#e7b96f"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "male_d": {
         "file": "characters/character-male-d.glb",
@@ -1050,7 +1217,15 @@
             "share": 0.091,
             "colour": "#3e3e44"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            33
+          ],
+          "skin": [
+            37
+          ]
+        }
       },
       "male_e": {
         "file": "characters/character-male-e.glb",
@@ -1084,7 +1259,15 @@
             "share": 0.063,
             "colour": "#dddde9"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            35
+          ],
+          "skin": [
+            63
+          ]
+        }
       },
       "male_f": {
         "file": "characters/character-male-f.glb",
@@ -1103,7 +1286,15 @@
             "share": 0.418,
             "colour": "#3e3e44"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            55
+          ],
+          "skin": [
+            33
+          ]
+        }
       },
       "male_g": {
         "file": "characters/character-male-g.glb",
@@ -1132,7 +1323,15 @@
             "share": 0.038,
             "colour": "#9492c1"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            51
+          ],
+          "skin": [
+            37
+          ]
+        }
       },
       "raider": {
         "file": "characters/character-raider.glb",
@@ -1151,7 +1350,15 @@
             "share": 0.388,
             "colour": "#dda079"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            55
+          ],
+          "skin": [
+            37
+          ]
+        }
       },
       "robot": {
         "file": "characters/character-robot.glb",
@@ -1214,7 +1421,12 @@
             "share": 0.045,
             "colour": "#3e3e44"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            37
+          ]
+        }
       },
       "worker": {
         "file": "characters/character-worker.glb",
@@ -1243,7 +1455,12 @@
             "share": 0.079,
             "colour": "#e6b96e"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            35
+          ]
+        }
       },
       "zombie": {
         "file": "characters/character-zombie.glb",
@@ -1272,9 +1489,18 @@
             "share": 0.018,
             "colour": "#dda079"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            55
+          ],
+          "skin": [
+            41
+          ]
+        }
       }
     },
+    "headwear": {},
     "right_hand": {
       "aid_cane_blind": {
         "file": "props/aid-cane-blind.glb",

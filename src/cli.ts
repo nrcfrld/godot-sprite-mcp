@@ -16,7 +16,7 @@ Commands:
   list-props                  Print props, dimensions and palettes (default library: village)
   compose-scene --in <json>   Compose a scene from a JSON spec (optional --out overrides outputDir)
   list-3d [--library kaykit]  Print 3D character slots, parts, palette cells and animation sets
-  compose-3d --in <json>      Compose a rigged, animated 3D character GLB (needs Blender; --library, --out)
+  compose-3d --in <json>      Compose a rigged, animated 3D character GLB and/or 8-direction sprite sheet (needs Blender; --library, --out)
   normalize --in <png> --out <png> --width <w> --height <h> --palette <id> [--alpha <threshold>]
   normal-map --in <png> --out <png> [--width <frameW> --height <frameH>] [--strength <n>] [--bevel <px>]
 

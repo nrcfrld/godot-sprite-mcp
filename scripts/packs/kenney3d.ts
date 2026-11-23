@@ -11,7 +11,7 @@ import { basename, dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { blenderExecutable } from "../buildings/builder.ts";
 import { CACHE, ROOT, writeJson } from "./common.ts";
-import { cellSummary, copyAll, inspectRigFiles, snake } from "./rig3d.ts";
+import { cellSummary, copyAll, headRoles, inspectRigFiles, partRoles, snake } from "./rig3d.ts";
 
 const LIB = join(ROOT, "libraries", "kenney_mini");
 const PAGE = "https://kenney.nl/assets/mini-characters";
@@ -38,6 +38,19 @@ const SETS: Record<string, (clip: string) => boolean> = {
   Interaction: (c) => c.startsWith("interact-") || c.startsWith("emote-") || ["pick-up", "sit", "drive"].includes(c),
   Wheelchair: (c) => c.startsWith("wheelchair-"),
 };
+/**
+ * Hair/skin cells where the head landmarks guess wrong (helmets, caps, hidden faces), checked
+ * by rendering every head with test colours (null: no recolourable hair or skin).
+ */
+const ROLE_OVERRIDES: Record<string, { hair: number[]; skin: number[] } | null> = {
+  female_c: { hair: [51], skin: [33] },
+  knight: null, // closed helmet
+  male_c: { hair: [], skin: [37] }, // police cap
+  robot: null,
+  soldier: { hair: [], skin: [37] }, // helmet
+  worker: { hair: [], skin: [35] }, // hard hat
+};
+
 // Props that make sense in a hand (accessibility aids that are worn are left out for now).
 const HAND_PROP = /^(weapon-|shield-|item-|aid-cane|aid-crutch)/;
 
@@ -71,7 +84,7 @@ async function main() {
   const cellsOf = cellSummary(assets, GRID);
   const texture = "textures/colormap.png";
 
-  const parts: Record<string, Record<string, unknown>> = { body: {}, head: {}, right_hand: {}, left_hand: {} };
+  const parts: Record<string, Record<string, unknown>> = { body: {}, head: {}, headwear: {}, right_hand: {}, left_hand: {} };
   let bones: string[] | null = null;
   for (const file of characters) {
     const r = report(file);
@@ -80,9 +93,14 @@ async function main() {
     bones ??= rigBones;
     if (rigBones.join() !== bones.join()) throw new Error(`${file}: bones differ from the shared rig`);
     const id = snake(basename(file, ".glb").replace(/^character-/, ""));
+    const bodyCells = new Set(r.meshes.filter((m) => m.name === "body-mesh").flatMap((m) => m.cells.filter(([, s]) => s >= 0.01).map(([c]) => c)));
+    const roles = Object.hasOwn(ROLE_OVERRIDES, id) ? ROLE_OVERRIDES[id]! : headRoles(r.meshes.filter((m) => m.name === "head-mesh"), cellsOf.palette(texture), bodyCells);
     for (const slot of ["body", "head"]) {
       const meshes = r.meshes.filter((m) => m.name === `${slot}-mesh`);
-      if (meshes.length) parts[slot]![id] = { file: `characters/${file}`, objects: meshes.map((m) => m.name), texture, cells: cellsOf(meshes, texture) };
+      if (!meshes.length) continue;
+      const cells = cellsOf(meshes, texture);
+      const own = roles && (slot === "head" ? roles : { hair: [], skin: roles.skin });
+      parts[slot]![id] = { file: `characters/${file}`, objects: meshes.map((m) => m.name), texture, cells, roles: partRoles(own, cells) };
     }
   }
   for (const file of props) {
@@ -109,9 +127,11 @@ async function main() {
     slots: [
       { id: "body", required: true },
       { id: "head", required: true },
+      { id: "headwear" },
       { id: "right_hand", bone: "arm-right", attach: "tail" },
       { id: "left_hand", bone: "arm-left", attach: "tail" },
     ],
+    procedural: { slot: "headwear", bone: "head", fit: "head" },
     defaults: { parts: { body: "male_a", head: "male_a" }, animations: ["Movement"] },
     parts,
     animationSets,

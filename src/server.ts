@@ -7,7 +7,8 @@ import { buildBuilding, BuildingError, BuildingInput } from "../scripts/building
 import { ObliqueInput, renderObliqueAsset } from "../scripts/oblique/oblique.ts";
 import { defaultAssetRoot, DEFAULT_LIBRARY, libraryKind, listLibraries, openLibrary } from "./config.ts";
 import { MAX_IMAGE_SIDE } from "./image.ts";
-import { openRigLibrary } from "./character3d.ts";
+import { blenderExecutable } from "../scripts/buildings/builder.ts";
+import { Character3dShape, composeCharacter3d, listCharacterParts, openRigLibrary } from "./character3d.ts";
 import { checkOutputDir, checkOutputPng } from "./paths.ts";
 import { composeScene, DEFAULT_PROPS_LIBRARY, listSceneProps, openPropsLibrary, SceneInputSchema } from "./scene.ts";
 import { composeCharacterSprite, listSpriteParts, normalizePixelArt, normalMapFile } from "./sprite.ts";
@@ -38,6 +39,12 @@ const libraryArg = z
   .describe(`Asset library id (default "${DEFAULT_LIBRARY}"). list_sprite_parts reports the available libraries, e.g. buildings, scenery.`);
 
 const propsLibraryArg = z.string().optional().describe(`Props library id (default "${DEFAULT_PROPS_LIBRARY}")`);
+
+const DEFAULT_RIG_LIBRARY = "kaykit";
+const rigLibraryArg = z
+  .string()
+  .optional()
+  .describe(`3D character library id (default "${DEFAULT_RIG_LIBRARY}"; also "kenney_mini"). list_character_parts_3d reports them all.`);
 
 /**
  * Builds the MCP server. The asset library is re-read on every call so edits to
@@ -132,6 +139,50 @@ export function createServer(assetRoot: string = defaultAssetRoot()): McpServer 
     async ({ library, ...args }) => {
       try {
         return ok(composeScene(openPropsLibrary(assetRoot, library), { ...args, outputDir: checkOutputDir(args.outputDir) }));
+      } catch (e) {
+        return fail(e);
+      }
+    },
+  );
+
+  server.registerTool(
+    "list_character_parts_3d",
+    {
+      title: "List 3D character parts",
+      description:
+        "List the slots of a rigged 3D character library (body, head, headwear, hand props...), the parts per slot with the palette " +
+        "cells they use (and detected hair/skin cells), the procedural headwear styles, and the animation sets with their clip names. " +
+        "Also returns the ids of all 3D character libraries.",
+      inputSchema: { library: rigLibraryArg },
+      annotations: { readOnlyHint: true, idempotentHint: true },
+    },
+    async ({ library }) => {
+      try {
+        const libraries = listLibraries(assetRoot).filter((id) => libraryKind(assetRoot, id) === "rig3d");
+        return ok({ libraries, ...listCharacterParts(openRigLibrary(assetRoot, library ?? DEFAULT_RIG_LIBRARY)) });
+      } catch (e) {
+        return fail(e);
+      }
+    },
+  );
+
+  server.registerTool(
+    "compose_character_3d",
+    {
+      title: "Compose 3D character",
+      description:
+        "Assemble a rigged, animated 3D character from free CC0 packs with local Blender: one part per slot on a shared skeleton, " +
+        "palette recolours (per slot, hair, skin), procedural headwear fitted to the head, and the chosen animation sets. " +
+        "Writes <name>.glb (import into Godot as a 3D scene with AnimationPlayer), optionally an animated preview, and/or a " +
+        "pre-rendered 4/8-direction sprite sheet with normal map and Godot SpriteFrames .tres for 2D games, plus <name>_CREDITS.md. " +
+        "Deterministic on the pinned Blender version; sheets take roughly 1-2 s per frame and direction.",
+      inputSchema: Character3dShape.extend({ library: rigLibraryArg }),
+      annotations: { destructiveHint: true, idempotentHint: true },
+    },
+    async ({ library, ...args }, { signal }) => {
+      try {
+        const lib = openRigLibrary(assetRoot, library ?? DEFAULT_RIG_LIBRARY);
+        return ok(await composeCharacter3d(lib, { ...args, outputDir: checkOutputDir(args.outputDir) }, { blender: blenderExecutable(), signal }));
       } catch (e) {
         return fail(e);
       }

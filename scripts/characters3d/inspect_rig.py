@@ -38,6 +38,52 @@ def uv_cells(mesh, cols, rows):
     return [[cell, round(w / total, 4)] for cell, w in sorted(weights.items(), key=lambda kv: (-kv[1], kv[0]))]
 
 
+def poly_cell(uv, poly, cols, rows):
+    pts = [uv[i].uv for i in poly.loop_indices]
+    u = sum(p.x for p in pts) / len(pts)
+    v = sum(p.y for p in pts) / len(pts)
+    return min(rows - 1, max(0, int((1.0 - (v % 1.0)) * rows))) * cols + min(cols - 1, max(0, int((u % 1.0) * cols)))
+
+
+def landmark_cells(obj, cols, rows):
+    """Palette cells at two landmarks of a head-like mesh (characters face -Y, Z up):
+
+    - "top": the crown of the head (faces in the top 12% of its height), i.e. hair if any;
+    - "front": the face (forward-facing faces near the centre line, in the lower half, below
+      any fringe), as cells ranked by area so the caller can skip eyes and mouth.
+    - "sides": the outermost sideways-facing faces in the lower 60% (ears), ranked by area.
+    "top" is the area-weighted majority cell; the others are [] when there are no such faces."""
+    mesh = obj.data
+    if not mesh.uv_layers or not mesh.polygons:
+        return None, [], []
+    uv = mesh.uv_layers.active.data
+    mw = obj.matrix_world
+    normal_mw = mw.to_3x3().inverted_safe().transposed()
+    polys = []
+    for poly in mesh.polygons:
+        centre = mw @ poly.center
+        normal = (normal_mw @ poly.normal).normalized()
+        polys.append((centre, normal, poly.area, poly_cell(uv, poly, cols, rows)))
+    xs = [c.x for c, *_ in polys]
+    zs = [c.z for c, *_ in polys]
+    x0, x1, z0, z1 = min(xs), max(xs), min(zs), max(zs)
+    h, w = (z1 - z0) or 1e-6, (x1 - x0) or 1e-6
+    cx = (x0 + x1) / 2
+
+    def ranked(selected):
+        weights = {}
+        for _, _, area, cell in selected:
+            weights[cell] = weights.get(cell, 0.0) + area
+        return sorted(weights, key=lambda c: (-weights[c], c))
+
+    top = ranked([p for p in polys if p[0].z >= z1 - 0.12 * h])
+    front = ranked([p for p in polys if z0 + 0.08 * h <= p[0].z <= z0 + 0.45 * h
+                    and abs(p[0].x - cx) <= 0.22 * w and p[1].y < -0.6])
+    sides = ranked([p for p in polys if z0 + 0.1 * h <= p[0].z <= z0 + 0.6 * h
+                    and abs(p[0].x - cx) >= 0.42 * w and abs(p[1].x) > 0.6])
+    return (top[0] if top else None), front, sides
+
+
 def material_image(mat):
     if not mat or not mat.use_nodes:
         return None
@@ -69,6 +115,7 @@ def inspect(path, cols, rows):
             "materials": [m.name if m else None for m in mats],
             "image": next((material_image(m) for m in mats if material_image(m)), None),
             "cells": uv_cells(obj.data, cols, rows),
+            "landmarks": dict(zip(("top", "front", "sides"), landmark_cells(obj, cols, rows))),
         })
     for act in sorted(bpy.data.actions, key=lambda a: a.name):
         start, end = act.frame_range

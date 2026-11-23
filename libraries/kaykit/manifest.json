@@ -67,6 +67,11 @@
       "bone": "handslot.l"
     }
   ],
+  "procedural": {
+    "slot": "headwear",
+    "bone": "head",
+    "fit": "head"
+  },
   "defaults": {
     "parts": {
       "body": "knight",
@@ -123,7 +128,12 @@
             "share": 0.037,
             "colour": "#908780"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            0
+          ]
+        }
       },
       "knight": {
         "file": "characters/Knight.glb",
@@ -386,7 +396,12 @@
             "share": 0.097,
             "colour": "#995842"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       },
       "skeleton_rogue": {
         "file": "characters/Skeleton_Rogue.glb",
@@ -410,7 +425,12 @@
             "share": 0.093,
             "colour": "#13191b"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       },
       "skeleton_warrior": {
         "file": "characters/Skeleton_Warrior.glb",
@@ -439,7 +459,12 @@
             "share": 0.107,
             "colour": "#13191b"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       }
     },
     "arms": {
@@ -481,7 +506,12 @@
             "share": 0.027,
             "colour": "#995841"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            0
+          ]
+        }
       },
       "knight": {
         "file": "characters/Knight.glb",
@@ -576,7 +606,12 @@
             "share": 0.022,
             "colour": "#828c91"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            0
+          ]
+        }
       },
       "rogue": {
         "file": "characters/Rogue.glb",
@@ -616,7 +651,12 @@
             "share": 0.029,
             "colour": "#f5bc98"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            0
+          ]
+        }
       },
       "rogue_hooded": {
         "file": "characters/Rogue_Hooded.glb",
@@ -656,7 +696,12 @@
             "share": 0.029,
             "colour": "#f5bc98"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            0
+          ]
+        }
       },
       "skeleton_mage": {
         "file": "characters/Skeleton_Mage.glb",
@@ -681,7 +726,12 @@
             "share": 0.032,
             "colour": "#6c5d54"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       },
       "skeleton_minion": {
         "file": "characters/Skeleton_Minion.glb",
@@ -696,7 +746,12 @@
             "share": 1,
             "colour": "#ccb198"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       },
       "skeleton_rogue": {
         "file": "characters/Skeleton_Rogue.glb",
@@ -716,7 +771,12 @@
             "share": 0.288,
             "colour": "#ccb198"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       },
       "skeleton_warrior": {
         "file": "characters/Skeleton_Warrior.glb",
@@ -736,7 +796,12 @@
             "share": 0.288,
             "colour": "#ccb198"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       }
     },
     "legs": {
@@ -898,7 +963,12 @@
             "share": 0.064,
             "colour": "#6c5d54"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       },
       "skeleton_minion": {
         "file": "characters/Skeleton_Minion.glb",
@@ -923,7 +993,12 @@
             "share": 0.165,
             "colour": "#995842"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       },
       "skeleton_rogue": {
         "file": "characters/Skeleton_Rogue.glb",
@@ -978,7 +1053,12 @@
             "share": 0.098,
             "colour": "#995842"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       }
     },
     "head": {
@@ -1004,7 +1084,12 @@
             "share": 0.153,
             "colour": "#13191b"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            0
+          ]
+        }
       },
       "knight": {
         "file": "characters/Knight.glb",
@@ -1028,7 +1113,15 @@
             "share": 0.208,
             "colour": "#f5bc98"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            1
+          ],
+          "skin": [
+            0
+          ]
+        }
       },
       "mage": {
         "file": "characters/Mage.glb",
@@ -1052,7 +1145,15 @@
             "share": 0.109,
             "colour": "#13191b"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            1
+          ],
+          "skin": [
+            0
+          ]
+        }
       },
       "ranger": {
         "file": "characters/Ranger.glb",
@@ -1076,7 +1177,15 @@
             "share": 0.16,
             "colour": "#13191b"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            1
+          ],
+          "skin": [
+            0
+          ]
+        }
       },
       "rogue": {
         "file": "characters/Rogue.glb",
@@ -1105,7 +1214,15 @@
             "share": 0.123,
             "colour": "#13191b"
           }
-        ]
+        ],
+        "roles": {
+          "hair": [
+            1
+          ],
+          "skin": [
+            0
+          ]
+        }
       },
       "rogue_hooded": {
         "file": "characters/Rogue_Hooded.glb",
@@ -1134,7 +1251,12 @@
             "share": 0.032,
             "colour": "#995841"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            0
+          ]
+        }
       },
       "skeleton_mage": {
         "file": "characters/Skeleton_Mage.glb",
@@ -1154,7 +1276,12 @@
             "share": 0.5,
             "colour": "#e3ce75"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       },
       "skeleton_minion": {
         "file": "characters/Skeleton_Minion.glb",
@@ -1175,7 +1302,12 @@
             "share": 0.333,
             "colour": "#e3ce75"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       },
       "skeleton_rogue": {
         "file": "characters/Skeleton_Rogue.glb",
@@ -1196,7 +1328,12 @@
             "share": 0.333,
             "colour": "#e3ce75"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       },
       "skeleton_warrior": {
         "file": "characters/Skeleton_Warrior.glb",
@@ -1217,7 +1354,12 @@
             "share": 0.333,
             "colour": "#e3ce75"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       }
     },
     "headwear": {
@@ -1344,7 +1486,12 @@
             "share": 0.083,
             "colour": "#6c233c"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       }
     },
     "cape": {
@@ -1532,7 +1679,12 @@
             "share": 0.992,
             "colour": "#ccb198"
           }
-        ]
+        ],
+        "roles": {
+          "skin": [
+            9
+          ]
+        }
       }
     },
     "right_hand": {

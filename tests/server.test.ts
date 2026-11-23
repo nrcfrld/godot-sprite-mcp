@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { readPng } from "../src/image.ts";
 import { createServer } from "../src/server.ts";
@@ -20,8 +20,26 @@ describe("MCP server", () => {
     const client = await connect();
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual([
-      "compose_character_sprite", "compose_scene", "generate_building_asset", "generate_building_batch", "generate_normal_map", "list_scene_props", "list_sprite_parts", "normalize_pixel_art", "render_oblique_asset",
+      "compose_character_3d", "compose_character_sprite", "compose_scene", "generate_building_asset", "generate_building_batch", "generate_normal_map",
+      "list_character_parts_3d", "list_scene_props", "list_sprite_parts", "normalize_pixel_art", "render_oblique_asset",
     ]);
+  });
+
+  test("3D character tools list parts and reject bad requests before starting Blender", async () => {
+    const client = await connect();
+    const listing = await client.callTool({ name: "list_character_parts_3d", arguments: { library: "kenney_mini" } });
+    const parts = listing.structuredContent as { libraries: string[]; rig: string; slots: { id: string }[] };
+    expect(parts.libraries).toEqual(["kaykit", "kenney_mini"]);
+    expect(parts.rig).toBe("kenney-mini");
+    expect(parts.slots.map((s) => s.id)).toContain("headwear");
+    const outputDir = tempDir();
+    const bad = await client.callTool({ name: "compose_character_3d", arguments: { name: "x", outputDir, parts: { wings: "big" } } });
+    expect(bad.isError).toBe(true);
+    expect(JSON.stringify(bad.content)).toContain('Unknown slot \\"wings\\"');
+    const badDirections = await client.callTool({ name: "compose_character_3d", arguments: { name: "x", outputDir, sheet: { animations: ["Idle_A"], directions: 6 } } });
+    expect(badDirections.isError).toBe(true);
+    expect(readdirSync(outputDir)).toEqual([]);
+    await client.close();
   });
 
   test("building tool rejects mismatched template options before starting Blender", async () => {

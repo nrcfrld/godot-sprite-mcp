@@ -145,3 +145,17 @@ asset, not in the test.
   as a `Shadows` node in the `.tscn`.
 - **Re-render after rule changes:** After changing materials or the light rig, re-run
   `bun run generate:village` and any published building batches so committed assets match the rules.
+
+## 4. 3D Characters (`compose_character_3d`)
+
+- **Rig3d libraries are imported, not hand-edited:** `libraries/kaykit` and `libraries/kenney_mini` come from
+  `bun run import:kaykit` / `bun run import:kenney3d`. Change the importer and re-run it instead of editing
+  `manifest.json`.
+- **Hair/skin roles:** `headRoles()` in `scripts/packs/rig3d.ts` detects them from head geometry. When a head
+  is wrong, add it to the importer's `ROLE_OVERRIDES` after checking it visually: render every head with
+  `hairColor`/`skinColor` set to loud test colours.
+- **Procedural headwear stays fitted, never hard-coded:** styles in `scripts/characters3d/headwear.py` size
+  themselves from the measured `Skull` (`margin()`, `ring()`, `wrap_band()`). Never place them with raw
+  coordinates. Check a new style on round KayKit heads and boxy Kenney heads; no hair may poke through.
+- **Sheets turn the character, not the camera:** keep one fixed orthographic camera and light rig per sheet.
+  Normals are camera-space with Cycles' +Z flipped and rendered with the `Raw` view transform.

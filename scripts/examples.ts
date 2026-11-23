@@ -3,13 +3,19 @@
  * Regenerates the example outputs shown in README.md (docs/examples/). Every image comes
  * from the same calls an MCP client makes, so the README stays honest:
  *
- *   bun run examples
+ *   bun run examples [--skip-3d]
+ *
+ * The 3D character examples need Blender (pinned version, see AGENTS.md); --skip-3d keeps the
+ * ones already in docs/examples.
  *
  * Animated previews are APNG (animated PNG), which GitHub renders inline.
  */
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
 import { encodeApng } from "../src/apng.ts";
+import { composeCharacter3d, openRigLibrary, type Character3dInput } from "../src/character3d.ts";
+import { blenderExecutable } from "./buildings/builder.ts";
 import { openLibrary } from "../src/config.ts";
 import { createImage, readPng, writePng, type RgbaImage } from "../src/image.ts";
 import { composeScene, openPropsLibrary } from "../src/scene.ts";
@@ -71,8 +77,69 @@ const KNIGHT = {
   },
 };
 
+// 3D characters: a cast of villagers from both rig3d libraries, each one request.
+const CAST: { library: string; walk: string; set: string; request: Omit<Character3dInput, "name" | "outputDir"> }[] = [
+  { library: "kaykit", walk: "Walking_A", set: "MovementBasic", request: { parts: { body: "ranger", arms: "ranger", legs: "ranger", head: "ranger", headwear: "straw_hat" }, hairColor: "#e8c25a" } },
+  { library: "kaykit", walk: "Walking_A", set: "MovementBasic", request: { parts: { body: "rogue", arms: "rogue", legs: "rogue", head: "rogue", headwear: "flower" }, hairColor: "#6b2f1a", skinColor: "#c68642" } },
+  { library: "kaykit", walk: "Walking_A", set: "MovementBasic", request: { parts: { body: "mage", arms: "mage", legs: "mage", head: "mage", headwear: "witch_hat", cape: "mage" }, hairColor: "#d8d8e0" } },
+  { library: "kaykit", walk: "Walking_A", set: "MovementBasic", request: { parts: { body: "barbarian", arms: "barbarian", legs: "barbarian", head: "barbarian", headwear: "beanie" }, colors: { headwear: "#2e7d32" }, skinColor: "#8d5524" } },
+  { library: "kaykit", walk: "Walking_A", set: "MovementBasic", request: { parts: { headwear: "crown", cape: "knight" }, colors: { cape: "#7b1fa2" }, hairColor: "#3b2414" } },
+  { library: "kenney_mini", walk: "walk", set: "Movement", request: { parts: { body: "female_a", head: "female_a", headwear: "bandana" }, colors: { headwear: "#1e88e5" } } },
+  { library: "kenney_mini", walk: "walk", set: "Movement", request: { parts: { body: "male_d", head: "male_d", headwear: "straw_hat" }, skinColor: "#f1c27d" } },
+  { library: "kenney_mini", walk: "walk", set: "Movement", request: { parts: { body: "female_e", head: "female_e", headwear: "flower" }, hairColor: "#c0392b", colors: { headwear: "#ffffff" } } },
+  { library: "kenney_mini", walk: "walk", set: "Movement", request: { parts: { body: "male_b", head: "male_b", headwear: "beanie" }, colors: { headwear: "#f9a825" }, skinColor: "#6d4c41" } },
+  { library: "kenney_mini", walk: "walk", set: "Movement", request: { parts: { body: "female_f", head: "female_f", headwear: "cap" }, hairColor: "#212121", colors: { headwear: "#e53935" } } },
+];
+
+const KNIGHT_3D: Character3dInput = {
+  name: "knight3d",
+  outputDir: "",
+  parts: { headwear: "knight", cape: "knight", right_hand: "sword_1handed", left_hand: "shield_round" },
+  colors: { cape: "#2f5fbf" },
+  animations: ["MovementBasic"],
+  sheet: { animations: ["Walking_A"], directions: 8, frames: 8, size: 96 },
+};
+
+async function examples3d() {
+  const blender = blenderExecutable();
+  const DIRECTIONS = 8;
+  // 6. KayKit knight: GLB + 8-direction sheet (+ normals and SpriteFrames), exactly as the tool writes them.
+  const knight = await composeCharacter3d(openRigLibrary(ROOT, "kaykit"), { ...KNIGHT_3D, outputDir: join(OUT, "knight3d") }, { blender });
+  const kSheet = readPng(knight.sheet!.sheetPath);
+  const kCell = { w: 96, h: 96, columns: 8 };
+  writeFileSync(join(OUT, "knight3d-walk-8dir.png"), encodeApng(strip([kSheet], [0, 1, 2, 3, 4, 5, 6, 7], 8, kCell, 1), 8));
+
+  // 7. Villager cast: parts, procedural headwear and hair/skin colours; everyone walking south-west.
+  const work = join(OUT, "cast");
+  const sheets: RgbaImage[] = [];
+  for (let i = 0; i < CAST.length; i += 5) {
+    sheets.push(...await Promise.all(CAST.slice(i, i + 5).map(async (c, j) => {
+      const result = await composeCharacter3d(openRigLibrary(ROOT, c.library), {
+        ...c.request, name: `villager_${i + j}`, outputDir: work, glb: false, animations: [c.set],
+        sheet: { animations: [c.walk], directions: DIRECTIONS, frames: 8, size: 96, normals: false },
+      }, { blender });
+      return readPng(result.sheet!.sheetPath);
+    })));
+  }
+  const sw = 1; // row of the south-west direction
+  const rowOf = (from: number) => strip(sheets.slice(from, from + 5), [sw], 8, kCell, 1);
+  const top = rowOf(0), bottom = rowOf(5);
+  const cast = top.map((frame, f) => {
+    const img = canvas(frame.width, frame.height * 2 - 8);
+    img.data.set(frame.data, 0);
+    img.data.set(bottom[f]!.data.subarray(8 * frame.width * 4), frame.width * frame.height * 4);
+    return img;
+  });
+  writeFileSync(join(OUT, "villagers-3d.png"), encodeApng(cast, 8));
+  rmSync(work, { recursive: true, force: true });
+}
+
 async function main() {
-  rmSync(OUT, { recursive: true, force: true });
+  const { values } = parseArgs({ args: process.argv.slice(2), options: { "skip-3d": { type: "boolean" } } });
+  const keep3d = ["knight3d", "knight3d-walk-8dir.png", "villagers-3d.png"];
+  for (const entry of (await Array.fromAsync(new Bun.Glob("*").scan({ cwd: OUT, onlyFiles: false })).catch(() => [])) as string[]) {
+    if (!(values["skip-3d"] && keep3d.includes(entry))) rmSync(join(OUT, entry), { recursive: true, force: true });
+  }
   mkdirSync(OUT, { recursive: true });
   const lpc = openLibrary(ROOT, "lpc_male");
   const cell = { w: 64, h: 64, columns: lpc.manifest.columns };
@@ -143,6 +210,7 @@ async function main() {
   writePng(join(OUT, "village-scene.png"), readPng(scene.pngPath));
   rmSync(join(OUT, "scene"), { recursive: true, force: true });
 
+  if (!values["skip-3d"]) await examples3d();
   console.log(`examples written to ${OUT}`);
 }
 

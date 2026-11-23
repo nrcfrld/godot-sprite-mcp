@@ -1,13 +1,13 @@
 # godot-sprite-mcp
 
-**Make game-ready 2D art for Godot 4 by asking your AI coding assistant, without any generative AI.**
+**Make game-ready 2D art and rigged 3D characters for Godot 4 by asking your AI coding assistant, without any generative AI.**
 
 godot-sprite-mcp is an [MCP](https://modelcontextprotocol.io) server: a small local program that AI
 assistants such as Claude Code, Codex and Google Antigravity can call as tools. You describe what you
-need, for example *"a knight in steel plate armour that can walk and run"* or *"a village square with a
-church and an inn"*. The assistant calls the tools, which build the art from a library of hand-made
-parts and write files Godot uses directly: sprite sheets, `SpriteFrames` animations, scenes, normal
-maps and credits.
+need, for example *"a knight in steel plate armour that can walk and run"*, *"a village square with a
+church and an inn"* or *"a farmer in a straw hat as an animated 3D model"*. The assistant calls the
+tools, which build the art from a library of hand-made parts and write files Godot uses directly:
+sprite sheets, `SpriteFrames` animations, scenes, rigged `.glb` characters, normal maps and credits.
 
 No image is produced by an AI model. Every pixel comes from licensed source art, or from Blender
 geometry you write, combined by deterministic code. The same request always gives byte-identical
@@ -46,9 +46,13 @@ flowchart LR
    - Optionally, a normal map wired in through a `CanvasTexture`, so Godot's 2D lights shade the art.
    - A `_CREDITS.md` lists the authors, licences and changes for every part used.
 
-Two tools render 3D geometry in Blender instead of combining 2D parts:
+Three tools use Blender instead of combining 2D parts:
 - `generate_building_asset` renders the built-in village buildings.
 - `render_oblique_asset` renders a geometry script from your own project.
+- `compose_character_3d` assembles a rigged 3D character from CC0 model packs (one part per slot on a
+  shared skeleton), recolours it, fits procedural headwear to its head, attaches animation clips and
+  exports a `.glb`. It can also pre-render the character into a 4- or 8-direction sprite sheet, for 3D
+  characters in a 2D game.
 
 Blender runs at a pinned version with a fixed camera, fixed lighting and painted materials. Its output
 goes through the same exporter.
@@ -61,6 +65,8 @@ goes through the same exporter.
 | Map or scene from props | `compose_scene` | Baked PNG preview + editable `.tscn` |
 | 2.5D building with interiors | `generate_building_asset`, `generate_building_batch` | Sprite, scene with collision, interiors, optional GLB |
 | Your own 3D asset in an oblique 3/4 view | `render_oblique_asset` | Per-component PNGs, normal, glow and shadow layers, metadata |
+| Rigged, animated 3D character | `compose_character_3d` | `.glb` with skeleton and animation clips, preview, credits |
+| 3D character as 2D sprites (4/8 directions) | `compose_character_3d` with `sheet` | Sprite sheet, normal sheet, `SpriteFrames`, foot anchor |
 | 2D lighting for existing art | `generate_normal_map` | Normal map PNG |
 | Clean up raw art to your palette | `normalize_pixel_art` | Downscaled, palette-snapped PNG |
 
@@ -69,7 +75,7 @@ Full parameters are in [Tools](#tools).
 ## Requirements
 
 - [Bun](https://bun.sh) 1.3 or newer to run the server.
-- [Blender](https://www.blender.org) 5.2, only for the building and oblique tools.
+- [Blender](https://www.blender.org) 5.2, only for the building, oblique and 3D character tools.
 - [Godot](https://godotengine.org) 4 to use the output (verified with 4.7).
 - An MCP client: Claude Code, Codex, Google Antigravity or any other.
 
@@ -168,6 +174,66 @@ depth-sorted objects with contact shadows — and writes both a baked PNG and an
 
 ![Village scene composed from props](docs/examples/village-scene.png)
 
+### 3D characters
+
+> *"Make a knight with a blue cape, sword and shield as a rigged 3D model, and also as an 8-direction
+> walking sprite sheet for my 2D game."*
+
+`compose_character_3d` picks one part per slot from a `rig3d` library (`kaykit` or `kenney_mini`, both
+CC0), recolours parts by tinting their palette cells, attaches the chosen animation sets and exports a
+single `.glb`. With `sheet`, the same character is rendered from a fixed orthographic camera in every
+direction:
+
+```json
+{
+  "library": "kaykit",
+  "name": "knight3d",
+  "parts": { "headwear": "knight", "cape": "knight", "right_hand": "sword_1handed", "left_hand": "shield_round" },
+  "colors": { "cape": "#2f5fbf" },
+  "animations": ["MovementBasic"],
+  "sheet": { "animations": ["Walking_A"], "directions": 8, "frames": 8, "size": 96 },
+  "outputDir": "/absolute/path/to/my-game/characters"
+}
+```
+
+![3D knight walking in eight directions](docs/examples/knight3d-walk-8dir.png)
+
+The call writes ([see them](docs/examples/knight3d)):
+
+| File | What it is |
+| --- | --- |
+| `knight3d.glb` | Rigged character: one 23-bone skeleton, every part bound to it, 10 animation clips (`Walking_A`, `Running_A`, `Jump_Start`, …) |
+| `knight3d_sheet.png` | 768×768 sheet: one row per clip and direction (`s`, `sw`, `w`, `nw`, `n`, `ne`, `e`, `se`), one column per frame |
+| `knight3d_sheet_normal.png` | Camera-space normal map of every frame, wired in through a `CanvasTexture` |
+| `knight3d_frames.tres` | `SpriteFrames` with animations `walking_a_s` … `walking_a_se`, speed from the clip length, looping for walk/run/idle |
+| `knight3d_CREDITS.md` | Authors, licences and changes for every part |
+
+In Godot, use the `.glb` as a 3D scene, or the sheet in 2D:
+
+```gdscript
+# 3D: instance the model and play a clip.
+var knight = load("res://characters/knight3d.glb").instantiate()
+add_child(knight)
+knight.get_node("AnimationPlayer").play("Walking_A")
+
+# 2D: the result also returns `offset`, which puts the feet on the node's position.
+$AnimatedSprite2D.sprite_frames = load("res://characters/knight3d_frames.tres")
+$AnimatedSprite2D.offset = Vector2(0, -38)
+$AnimatedSprite2D.play("walking_a_sw")
+```
+
+A cast of villagers: different bodies and heads, procedural headwear (`straw_hat`, `flower`, `witch_hat`,
+`beanie`, `crown`, `bandana`, `cap`), and `hairColor` / `skinColor`. Top row `kaykit`, bottom row
+`kenney_mini`, each one call:
+
+![Ten 3D villagers walking](docs/examples/villagers-3d.png)
+
+```json
+{ "library": "kaykit", "name": "farmer",
+  "parts": { "body": "ranger", "arms": "ranger", "legs": "ranger", "head": "ranger", "headwear": "straw_hat" },
+  "hairColor": "#e8c25a", "skinColor": "#c68642", "outputDir": "…" }
+```
+
 ## Setup
 
 ```sh
@@ -254,6 +320,34 @@ individual PNGs for composing scenes. Use `library` (CLI: `--library`) to select
 | `characters`, `buildings`, `scenery` | Procedural placeholders | 48 / 96 / 64 px | `scripts/art/` | — |
 | `village` | Blender-rendered scene props (buildings, trees, shrubs, rocks) + HD tiles | Individual PNGs | `scripts/buildings/village.ts` (`bun run generate:village`) | — |
 
+### 3D character libraries
+
+| Library | Rig | Parts | Animations | License |
+| --- | --- | --- | --- | --- |
+| `kaykit` | `Rig_Medium`, 23 bones | 10 characters (adventurers and skeletons) split into body, arms, legs, head, headwear, cape, accessory; 44 hand props (swords, shields, bows, staffs, …) | 131 clips in 8 sets: General, MovementBasic, MovementAdvanced, CombatMelee, CombatRanged, Simulation, Special, Tools | [KayKit](https://kaylousberg.itch.io/kaykit-adventurers) by Kay Lousberg, CC0 |
+| `kenney_mini` | 7 bones | 20 characters as body + head, 13 hand props | 32 clips in 4 sets: Movement, Combat, Interaction, Wheelchair | [Mini Characters](https://kenney.nl/assets/mini-characters) by Kenney, CC0 |
+
+- **Mixing parts.** All characters in a library share one skeleton, so any body, head and props combine.
+  Hand props are held by the hand bones; required slots fall back to the library defaults.
+- **Recolouring.** Each part's palette texture is a grid of colour cells. `colors: { "cape": "#2f5fbf" }` tints
+  the part's main cell; `{ "color": …, "cells": [8, 9] }` picks cells. Tinting keeps each cell's light-to-dark
+  gradient, so shading survives.
+- **Hair and skin.** The importer finds every head's hair and skin cells from its geometry (the crown is
+  hair; the face, ears and hands it shares with the body are skin). A reviewed override table fixes heads
+  where that guess is wrong (helmets, hoods). `hairColor` and `skinColor` then recolour those cells on every part.
+- **Procedural headwear.** `beanie`, `straw_hat`, `cap`, `bandana`, `crown`, `witch_hat` and `flower` are built in
+  Blender from code (`scripts/characters3d/headwear.py`). Each one is fitted to the chosen head: a
+  superellipsoid hugs its shape, so round and boxy heads both get a snug hat. It is held by the head bone.
+  They are generated, so they need no credit.
+- **Sprite sheets.** The camera stays still and the character turns, so light and framing match in every
+  frame. By default each character is fitted to its frame. For a game, pass the same `pixelsPerUnit` to
+  every character so they share one scale; the result reports `cropped` if a pose leaves the frame.
+
+```sh
+bun run import:kaykit     # downloads the three KayKit packs (itch.io), ~12 MB library
+bun run import:kenney3d   # downloads Kenney Mini Characters
+```
+
 LPC armour parts sit on their own layers (`feet_armour`, `legs_armour`, `torso_armour`, `arms_armour`,
 `shoulders`, `gloves`, `helmet`) and recolour with the metal palette (`steel`, `iron`, `silver`, `gold`, `copper`,
 `bronze`, `brass`, `ceramic`). Upstream `plate_legs` and `plate_arms` have no run animation, so prefer
@@ -322,6 +416,8 @@ color (eyes, lenses…) is kept as is. Layers without an explicit palette use th
 | --- | --- | --- |
 | `list_sprite_parts` | `library?` | libraries, layers + part IDs (with licenses), color channels, palette families, animations with frame rects |
 | `compose_character_sprite` | `library?`, `name`, `parts` {layer: partId \| null}, `palettes` {layer[.channel]: variant}, `outputDir`, `normalMap?` | writes `<name>.png`, `<name>_frames.tres`, optional `<name>_normal.png` and `<name>_CREDITS.md`; returns paths, grid, layer stack, licenses, sha256 |
+| `list_character_parts_3d` | `library?` (defaults to `kaykit`) | 3D libraries, slots with their parts (palette cells, detected hair/skin cells), procedural headwear styles, animation sets with clip names |
+| `compose_character_3d` | `library?`, `name`, `outputDir`, `parts?` {slot: partId \| null}, `colors?` {slot: `#rrggbb` \| {color, cells}}, `hairColor?`, `skinColor?`, `animations?` (set ids or `["all"]`), `glb?` (true), `preview?` {animation, frames, size}, `sheet?` {animations, directions 4\|8, frames, size, pixelsPerUnit?, elevation?, style?, normals?, samples?} | `<name>.glb`, optional `<name>_preview.png`, sheet + normal sheet + `<name>_frames.tres` (with `anchor`, `offset`, `pixelsPerUnit`, `cropped`), `<name>_CREDITS.md`; returns paths, parts, clips, licenses, sha256. See [3D character libraries](#3d-character-libraries) |
 | `normalize_pixel_art` | `library?`, `inputPath`, `targetWidth`, `targetHeight`, `paletteId` (variant, `family.variant`, family or set), `outputPath`, `alphaThreshold?` | nearest-neighbor downscale + snap to palette + binary alpha |
 | `generate_normal_map` | `inputPath`, `outputPath`, `frameWidth?`, `frameHeight?`, `strength?`, `bevel?` | normal map for 2D lighting from any sprite/sheet |
 | `list_scene_props` | `library?` (defaults to `village`) | prop IDs, dimensions, category palettes and licenses |
@@ -350,6 +446,8 @@ bun src/cli.ts compose --library buildings --name tavern --out ../my-game/props 
 bun src/cli.ts compose --library scenery --name apple_tree --out ../my-game/props \
   --part ground=grass --part trunk=straight --part canopy=round --part detail=apples
 bun src/cli.ts normalize --in raw.png --out clean.png --width 48 --height 48 --palette game_master
+bun src/cli.ts list-3d --library kenney_mini
+bun src/cli.ts compose-3d --library kaykit --in knight.json --out ../my-game/characters   # same JSON as compose_character_3d
 ```
 
 ### Compose a Godot scene
